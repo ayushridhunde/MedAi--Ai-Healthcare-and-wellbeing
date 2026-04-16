@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedAI Pro | Admin Command Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>MedAI Pro</h2>
+        <p>Logged in as: <strong>{{ user_name }}</strong> (Admin)</p>
+        <a href="#" class="nav-link active">Network Command Center</a>
+        <a href="#" class="nav-link">Hospital Logs</a>
+        <a href="/logout" class="nav-link" style="margin-top: auto;">System Logout</a>
+    </nav>
+    <main class="main-content">
+        <header>
+            <div>
+                <h1 style="margin-bottom: 8px;">🏢 Admin Portal</h1>
+                <p style="color: var(--text-muted);">Global Operations Dashboard - Live Metrics Server</p>
+            </div>
+            <div>
+                <button id="liveToggle" style="width: auto; padding: 12px 24px;">🟢 Activate Live Monitoring</button>
+            </div>
+        </header>
+
+        <div class="card-grid">
+            <div class="card">
+                <h4>Total Admissions</h4>
+                <h1 id="admissions">12,847</h1>
+            </div>
+            <div class="card">
+                <h4>Critical Care Load</h4>
+                <h1 id="load">89%</h1>
+            </div>
+            <div class="card">
+                <h4>System Uptime</h4>
+                <h1>99.97%</h1>
+            </div>
+            <div class="card">
+                <h4>Active Indian Staff</h4>
+                <h1>342</h1>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let live = false;
+        let intv;
+        const toggleBtn = document.getElementById('liveToggle');
+        const adm = document.getElementById('admissions');
+        
+        toggleBtn.addEventListener('click', () => {
+            live = !live;
+            if(live) {
+                toggleBtn.style.backgroundColor = '#f59e0b';
+                toggleBtn.innerText = '⏸ Pause Monitoring';
+                intv = setInterval(() => {
+                    let current = parseInt(adm.innerText.replace(',', ''));
+                    let diff = Math.floor(Math.random() * 5) - 1; // Can go up or down slightly
+                    let result = current + diff;
+                    adm.innerText = result.toLocaleString();
+                }, 2000);
+            } else {
+                toggleBtn.style.backgroundColor = '#14b8a6';
+                toggleBtn.innerText = '🟢 Activate Live Monitoring';
+                clearInterval(intv);
+            }
+        });
+    </script>
+</body>
+</html>

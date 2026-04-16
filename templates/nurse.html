@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedAI Pro | Nurse Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>MedAI Pro</h2>
+        <p>Logged in as: <strong>{{ user_name }}</strong> (Nurse)</p>
+        <a href="#" class="nav-link active">Ward Vitals Monitor</a>
+        <a href="#" class="nav-link">Pharmacy AI</a>
+        <a href="/logout" class="nav-link" style="margin-top: auto;">System Logout</a>
+    </nav>
+    <main class="main-content">
+        <header>
+            <div>
+                <h1 style="margin-bottom: 8px;">رو Nurse Portal</h1>
+                <p style="color: var(--text-muted);">Live Telemetry feed for active ICU Wing.</p>
+            </div>
+            <div>
+                <button id="liveToggle" style="width: auto; padding: 12px 24px;">🟢 Activate Live Telemetry</button>
+            </div>
+        </header>
+
+        <h3 style="margin-bottom: 16px;">Current Patient: Siya Verma (IND-102)</h3>
+        <div class="card-grid">
+            <div class="card">
+                <h4>Heart Rate</h4>
+                <h1 id="hr">78 <span style="font-size: 14px; font-weight: normal; color: var(--text-muted);">bpm</span></h1>
+            </div>
+            <div class="card">
+                <h4>SpO2 Level</h4>
+                <h1 id="oxy">98%</h1>
+            </div>
+            <div class="card">
+                <h4>Blood Pressure</h4>
+                <h1>118/76</h1>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let live = false;
+        let intv;
+        const toggleBtn = document.getElementById('liveToggle');
+        const hrEle = document.getElementById('hr');
+        const oxyEle = document.getElementById('oxy');
+        
+        toggleBtn.addEventListener('click', () => {
+            live = !live;
+            if(live) {
+                toggleBtn.style.backgroundColor = '#f59e0b';
+                toggleBtn.innerText = '⏸ Pause Telemetry';
+                intv = setInterval(() => {
+                    let hr = Math.floor(Math.random() * (100 - 60 + 1) + 60);
+                    let oxy = Math.floor(Math.random() * (100 - 90 + 1) + 90);
+                    hrEle.innerHTML = hr + ' <span style="font-size: 14px; font-weight: normal; color: var(--text-muted);">bpm</span>';
+                    oxyEle.innerText = oxy + '%';
+                }, 2000);
+            } else {
+                toggleBtn.style.backgroundColor = '#14b8a6';
+                toggleBtn.innerText = '🟢 Activate Live Telemetry';
+                clearInterval(intv);
+            }
+        });
+    </script>
+</body>
+</html>

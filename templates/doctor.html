@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedAI Pro | Doctor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>MedAI Pro</h2>
+        <p>Logged in as: <strong>{{ user_name }}</strong> (Doctor)</p>
+        <a href="#" class="nav-link active">Patient Census</a>
+        <a href="#" class="nav-link">Tele-Consultation</a>
+        <a href="#" class="nav-link">Medical Records</a>
+        <a href="/logout" class="nav-link" style="margin-top: auto;">System Logout</a>
+    </nav>
+    <main class="main-content">
+        <header>
+            <div>
+                <h1 style="margin-bottom: 8px;">🩺 Doctor Portal</h1>
+                <p style="color: var(--text-muted);">Welcome, {{ user_name }}. Here are your assigned patients.</p>
+            </div>
+        </header>
+
+        <div class="card" style="margin-bottom: 24px; border-left: 4px solid var(--accent);">
+            <h4 style="color: #fca5a5;">High-risk Alert</h4>
+            <h2 style="color: var(--text-primary);">Siya Verma (IND-102)</h2>
+            <p style="color: var(--text-muted);">SpO2 dropped to 89% in ICU Block B</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <h4>Rahul Kumar</h4>
+                <h1>Stable</h1>
+                <p style="color: var(--text-muted); font-size: 13px;">Hypertension | Gen Ward</p>
+            </div>
+            <div class="card">
+                <h4>Rohan Gupta</h4>
+                <h1 style="color: #6ee7b7;">Discharged</h1>
+                <p style="color: var(--text-muted); font-size: 13px;">Viral Dengue | Outpatient</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

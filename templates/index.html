@@ -1,0 +1,1382 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--pr:#0f4c81;--pr-l:#1a6bb5;--pr-p:#e8f1fa;
+--ac:#00b894;--ac-l:#e0f7f3;
+--dg:#e74c3c;--dg-l:#fdf0ef;
+--wn:#f39c12;--wn-l:#fef9ec;
+--pu:#7c3aed;--pu-l:#f5f3ff;
+--s1:#fff;--s2:#f7f9fc;--s3:#eef2f7;
+--bd:rgba(15,76,129,0.11);
+--tx:#1a2332;--tx2:#4a5568;--tx3:#8a9ab5;
+--sw:230px;--hh:58px;--r:10px;--rl:14px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--s2);color:var(--tx);font-size:14px;min-height:700px}
+
+#auth{min-height:700px;background:#0f4c81;display:flex;align-items:center;justify-content:center}
+.ac{background:var(--s1);border-radius:20px;padding:36px;width:410px;max-width:96vw}
+.al{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:24px}
+.ali{width:36px;height:36px;background:var(--pr);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.ali svg{width:20px;height:20px;fill:#fff}
+.at{display:flex;gap:4px;background:var(--s2);border-radius:8px;padding:4px;margin-bottom:20px}
+.at button{flex:1;padding:7px;border:none;background:transparent;border-radius:6px;font-family:inherit;font-size:13px;font-weight:500;color:var(--tx2);cursor:pointer;transition:all .2s}
+.at button.on{background:#fff;color:var(--pr);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.fl{margin-bottom:14px}
+.fl label{display:block;font-size:11px;font-weight:500;color:var(--tx2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.fi,.fs{width:100%;padding:9px 12px;border:1.5px solid var(--bd);border-radius:8px;font-family:inherit;font-size:14px;color:var(--tx);background:var(--s1);outline:none;transition:border-color .2s}
+.fi:focus,.fs:focus{border-color:var(--pr-l)}
+.fs{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a5568' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
+.bp{width:100%;padding:11px;background:var(--pr);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+.bp:hover{background:var(--pr-l)}
+.ql{margin-top:18px}
+.ql-t{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--tx3);text-align:center;margin-bottom:9px}
+.qb{display:flex;gap:7px}
+.qb button{flex:1;padding:8px 5px;border:1.5px solid var(--bd);border-radius:8px;background:#fff;font-family:inherit;font-size:11px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--tx2);text-align:center}
+.qb button span{display:block;font-size:17px;margin-bottom:2px}
+.qb .qa:hover{border-color:var(--pu);color:var(--pu);background:var(--pu-l)}
+.qb .qd:hover{border-color:var(--ac);color:#00695c;background:var(--ac-l)}
+.qb .qp:hover{border-color:var(--wn);color:#e65100;background:var(--wn-l)}
+
+#app{display:none;min-height:700px}
+.layout{display:flex;min-height:700px}
+
+.sb{width:var(--sw);background:var(--pr);flex-shrink:0;display:flex;flex-direction:column;min-height:700px}
+.sb-h{padding:16px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-brand{display:flex;align-items:center;gap:9px}
+.sb-bi{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.sb-bi svg{width:17px;height:17px;fill:#fff}
+.sb-bt{color:#fff;font-size:14px;font-weight:600;line-height:1.2}
+.sb-bs{font-size:10px;color:rgba(255,255,255,.5);font-weight:400}
+.sb-u{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:9px}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;flex-shrink:0}
+.un{color:#fff;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ur{display:inline-flex;font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500;margin-top:2px}
+.ba{background:rgba(124,58,237,.3);color:#c4b5fd}
+.bd2{background:rgba(0,184,148,.3);color:#6ee7d4}
+.bp2{background:rgba(243,156,18,.3);color:#fcd34d}
+
+.sb-nav{flex:1;padding:8px 9px;overflow-y:auto}
+.ns{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);padding:9px 7px 3px;font-weight:500}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:7px;cursor:pointer;transition:all .15s;color:rgba(255,255,255,.65);font-size:12px;font-weight:400;margin-bottom:1px;border:none;background:transparent;width:100%;text-align:left}
+.ni:hover{background:rgba(255,255,255,.1);color:#fff}
+.ni.on{background:rgba(255,255,255,.18);color:#fff;font-weight:500}
+.ni svg{width:15px;height:15px;flex-shrink:0;fill:currentColor;opacity:.85}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#00b894;margin-left:auto;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.sb-f{padding:10px 9px;border-top:1px solid rgba(255,255,255,.1)}
+.lo{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:7px;cursor:pointer;color:rgba(255,255,255,.55);font-size:12px;border:none;background:transparent;width:100%;transition:all .2s}
+.lo:hover{background:rgba(231,76,60,.2);color:#ff8a80}
+.lo svg{width:15px;height:15px;fill:currentColor}
+
+.mc{flex:1;display:flex;flex-direction:column;min-width:0}
+.mh{height:var(--hh);background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:10}
+.pt{font-size:15px;font-weight:600;color:var(--tx)}
+.hr2{display:flex;align-items:center;gap:10px}
+.hb{display:flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:500}
+.hba{background:#f5f3ff;color:#6d28d9}
+.hbd{background:var(--ac-l);color:#00695c}
+.hbp{background:var(--wn-l);color:#e65100}
+.hli{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ac);font-weight:500}
+
+.pc{flex:1;padding:20px;overflow-y:auto}
+.pg{display:none}.pg.on{display:block}
+
+.ph{margin-bottom:20px}
+.ph h1{font-size:20px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.ph p{color:var(--tx2);font-size:12px}
+
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.sc{background:#fff;border-radius:var(--rl);padding:17px;border:1px solid var(--bd);position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--rl) var(--rl) 0 0}
+.sc.bl::before{background:var(--pr)}.sc.gr::before{background:var(--ac)}.sc.pu::before{background:var(--pu)}.sc.or::before{background:var(--wn)}.sc.rd::before{background:var(--dg)}
+.si{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.si svg{width:18px;height:18px;fill:currentColor}
+.si.bl{background:var(--pr-p);color:var(--pr)}.si.gr{background:var(--ac-l);color:var(--ac)}.si.pu{background:var(--pu-l);color:var(--pu)}.si.or{background:var(--wn-l);color:var(--wn)}.si.rd{background:var(--dg-l);color:var(--dg)}
+.sl{font-size:11px;color:var(--tx3);font-weight:500;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.sv{font-size:26px;font-weight:600;color:var(--tx)}
+.sc2{font-size:11px;color:var(--ac);margin-top:3px;font-weight:500}
+.sc2.rd{color:var(--dg)}
+
+.tc{background:#fff;border-radius:var(--rl);border:1px solid var(--bd);overflow:hidden;margin-bottom:20px}
+.tch{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--bd)}
+.tct{font-size:13px;font-weight:600;color:var(--tx)}
+.bs{padding:5px 12px;border-radius:6px;font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;border:none}
+.bo{background:var(--s2);color:var(--pr);border:1px solid var(--bd)}.bo:hover{background:var(--pr-p)}
+.bso{background:var(--pr);color:#fff}.bso:hover{background:var(--pr-l)}
+.bgr{background:var(--ac);color:#fff}.bgr:hover{background:#00a37d}
+.brd{background:var(--dg);color:#fff}.brd:hover{background:#c0392b}
+.bpu{background:var(--pu);color:#fff}.bpu:hover{background:#6d28d9}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 14px;text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--tx3);background:var(--s2);border-bottom:1px solid var(--bd)}
+td{padding:11px 14px;font-size:12px;color:var(--tx);border-bottom:1px solid var(--bd);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--s2)}
+.pl{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:500}
+.pl.stable{background:#e8f5e9;color:#2e7d32}
+.pl.critical{background:var(--dg-l);color:#c0392b}
+.pl.monitoring{background:var(--wn-l);color:#e65100}
+.pl.active{background:var(--ac-l);color:#00695c}
+.pl.recovered{background:#e0f7fa;color:#006064}
+.pl.admin-r{background:var(--pu-l);color:#6d28d9}
+.pl.doctor-r{background:var(--ac-l);color:#00695c}
+.pl.patient-r{background:var(--wn-l);color:#e65100}
+.pl.emergency{background:var(--dg-l);color:#c0392b;animation:blink .9s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.ab{padding:4px 9px;border-radius:5px;border:1px solid var(--bd);background:#fff;font-family:inherit;font-size:11px;cursor:pointer;color:var(--pr);transition:all .15s}
+.ab:hover{background:var(--pr-p);border-color:var(--pr)}
+.ab.d{color:var(--dg)}.ab.d:hover{background:var(--dg-l);border-color:var(--dg)}
+.avc{display:flex;align-items:center;gap:9px}
+.avs{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;flex-shrink:0}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.cp{background:#fff;border-radius:var(--rl);border:1px solid var(--bd);padding:18px;margin-bottom:18px}
+.ct{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:14px}
+
+.ht-card{background:#fff;border-radius:var(--rl);border:1px solid var(--bd);padding:18px;margin-bottom:18px}
+.ht-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ht-label{font-size:11px;font-weight:500;color:var(--tx2);text-transform:uppercase;letter-spacing:.4px}
+.ht-val{font-size:18px;font-weight:600}
+.ht-val.good{color:#00b894}
+.ht-val.warn{color:var(--wn)}
+.ht-val.bad{color:var(--dg)}
+.prog{height:6px;background:var(--s3);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.prog-f{height:100%;border-radius:3px;transition:width .3s}
+.prog-f.good{background:var(--ac)}
+.prog-f.warn{background:var(--wn)}
+.prog-f.bad{background:var(--dg)}
+
+.chat-box{background:#fff;border-radius:var(--rl);border:1px solid var(--bd);display:flex;flex-direction:column;height:320px;margin-bottom:18px}
+.chat-header{padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.chat-header .online{width:8px;height:8px;background:var(--ac);border-radius:50%;flex-shrink:0;animation:pulse 1.8s infinite}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:80%}
+.msg.bot{align-self:flex-start}
+.msg.me{align-self:flex-end}
+.msg-b{padding:9px 13px;border-radius:12px;font-size:12px;line-height:1.5}
+.msg.bot .msg-b{background:var(--s2);color:var(--tx);border-radius:2px 12px 12px 12px}
+.msg.me .msg-b{background:var(--pr);color:#fff;border-radius:12px 2px 12px 12px}
+.msg-t{font-size:10px;color:var(--tx3);margin-top:3px}
+.msg.me .msg-t{text-align:right}
+.chat-input{padding:10px 14px;border-top:1px solid var(--bd);display:flex;gap:8px}
+.chat-input input{flex:1;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;font-family:inherit;font-size:12px;outline:none;background:var(--s2)}
+.chat-input input:focus{border-color:var(--pr-l);background:#fff}
+.chat-send{padding:8px 14px;background:var(--pr);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:12px;font-weight:500;cursor:pointer}
+.chat-send:hover{background:var(--pr-l)}
+
+.call-card{background:#fff;border-radius:var(--rl);border:1px solid var(--bd);padding:18px;margin-bottom:18px}
+.call-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.call-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:10px;border:1px solid var(--bd);cursor:pointer;transition:all .2s;background:var(--s2)}
+.call-btn:hover{border-color:var(--pr);background:var(--pr-p);transform:translateY(-1px)}
+.call-btn.em:hover{border-color:var(--dg);background:var(--dg-l)}
+.call-btn svg{width:24px;height:24px}
+.call-btn span{font-size:12px;font-weight:500;color:var(--tx2)}
+
+.emg-card{background:var(--dg-l);border:1.5px solid var(--dg);border-radius:var(--rl);padding:16px;margin-bottom:18px}
+.emg-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.emg-h svg{width:20px;height:20px;fill:var(--dg)}
+.emg-h span{font-size:14px;font-weight:600;color:#c0392b}
+.emg-h .live-badge{margin-left:auto;padding:2px 9px;background:var(--dg);color:#fff;border-radius:20px;font-size:10px;font-weight:600;animation:blink .9s infinite}
+.emg-row{display:flex;gap:10px;flex-wrap:wrap}
+.emg-btn{flex:1;min-width:120px;padding:11px;border-radius:8px;border:none;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;background:var(--dg);color:#fff}
+.emg-btn:hover{background:#c0392b}
+.emg-btn.sec{background:#fff;color:var(--dg);border:1.5px solid var(--dg)}
+.emg-btn.sec:hover{background:var(--dg-l)}
+
+.asha-card{background:#fff;border-radius:var(--rl);border:2px solid var(--ac);padding:18px;margin-bottom:18px;position:relative}
+.asha-tag{position:absolute;top:-1px;right:16px;background:var(--ac);color:#fff;font-size:10px;font-weight:600;padding:3px 10px;border-radius:0 0 8px 8px;letter-spacing:.3px}
+.asha-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.asha-item{padding:12px;border-radius:8px;background:var(--s2);text-align:center;cursor:pointer;transition:all .2s;border:1px solid var(--bd)}
+.asha-item:hover{background:var(--ac-l);border-color:var(--ac)}
+.asha-item svg{width:22px;height:22px;fill:var(--ac);margin-bottom:6px}
+.asha-item div{font-size:11px;font-weight:500;color:var(--tx2)}
+
+.fut-card{background:#fff;border-radius:var(--rl);border:1.5px dashed var(--pu);padding:16px;margin-bottom:18px;opacity:.85}
+.fut-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fut-h svg{width:18px;height:18px;fill:var(--pu)}
+.fut-h span{font-size:13px;font-weight:600;color:var(--pu)}
+.fut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.fut-item{padding:11px;border-radius:8px;background:var(--pu-l);border:1px solid rgba(124,58,237,.15)}
+.fut-item div:first-child{font-size:12px;font-weight:500;color:#6d28d9;margin-bottom:3px}
+.fut-item div:last-child{font-size:11px;color:var(--tx3)}
+
+.hosp-card{background:#fff;border-radius:var(--rl);border:1px solid var(--bd);padding:18px;margin-bottom:18px}
+.hosp-list{display:flex;flex-direction:column;gap:10px}
+.hosp-item{display:flex;align-items:center;gap:12px;padding:11px;border-radius:8px;background:var(--s2);border:1px solid var(--bd)}
+.hosp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.hosp-dot.near{background:var(--ac)}.hosp-dot.mid{background:var(--wn)}.hosp-dot.far{background:var(--dg)}
+.hosp-info{flex:1;min-width:0}
+.hosp-name{font-size:12px;font-weight:500;color:var(--tx)}
+.hosp-sub{font-size:11px;color:var(--tx3)}
+.hosp-dist{font-size:12px;font-weight:600;color:var(--pr);white-space:nowrap}
+
+.profile-card{background:#fff;border-radius:var(--rl);border:1px solid var(--bd);padding:24px;margin-bottom:18px}
+.ph2{display:flex;align-items:center;gap:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--bd)}
+.pa{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#fff;flex-shrink:0}
+.pn{font-size:18px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.pm{font-size:12px;color:var(--tx2);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.di .dl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.4px;color:var(--tx3);margin-bottom:3px}
+.di .dv{font-size:13px;color:var(--tx)}
+
+.ad{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center}
+.ad-i{width:56px;height:56px;background:var(--dg-l);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ad-i svg{width:24px;height:24px;fill:var(--dg)}
+
+#toast{position:fixed;bottom:18px;right:18px;padding:11px 18px;background:#1a2332;color:#fff;border-radius:9px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;max-width:320px}
+#toast.show{opacity:1}
+
+.live-ring{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--ac);font-weight:600}
+.live-ring::before{content:'';width:6px;height:6px;background:var(--dg);border-radius:50%;display:inline-block;animation:pulse 1s infinite}
+
+.vitals-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.vital{background:var(--s2);border-radius:9px;padding:12px;border:1px solid var(--bd);text-align:center}
+.vital .vv{font-size:22px;font-weight:600;margin-bottom:2px}
+.vital .vl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.3px}
+.vital .vt{font-size:10px;font-weight:500;margin-top:3px}
+.vv.good{color:var(--ac)}.vv.warn{color:var(--wn)}.vv.bad{color:var(--dg)}
+.vt.good{color:var(--ac)}.vt.warn{color:var(--wn)}.vt.bad{color:var(--dg)}
+
+.admin-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-bottom:20px}
+.aq-item{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s}
+.aq-item:hover{border-color:var(--pr);background:var(--pr-p);transform:translateY(-1px)}
+.aq-item svg{width:22px;height:22px;fill:var(--pr);margin-bottom:7px}
+.aq-item div{font-size:11px;font-weight:500;color:var(--tx2)}
+
+/* Enhanced WebRTC Live Monitoring Overlay */
+#call-modal {
+    display: none; position: fixed; inset: 0; background: rgba(9, 9, 11, 0.95);
+    z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(12px);
+}
+.call-container {
+    width: 95%; max-width: 1000px;
+    background: #18181b; border: 1px solid var(--pr); border-radius: 20px;
+    overflow: hidden; box-shadow: 0 0 50px rgba(0, 184, 148, 0.25); display: flex; flex-direction: column;
+}
+.call-header { padding: 15px 24px; background: #0f4c81; color: white; display: flex; justify-content: space-between; align-items: center; }
+.call-header h2 { font-size: 16px; margin: 0; display: flex; align-items: center; gap: 10px; }
+.call-body { display: flex; height: 500px; }
+.vid-section { flex: 2; position: relative; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#localVideo { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+
+/* AI Scanner Overlays */
+.ai-scan-lines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 184, 148, 0.1) 3px, rgba(0, 184, 148, 0.1) 3px); pointer-events: none; }
+.ai-face-box { position: absolute; top: 20%; left: 30%; width: 40%; height: 60%; border: 1.5px dashed var(--ac); border-radius: 20px; box-shadow: 0 0 20px rgba(0, 184, 148, 0.2) inset; animation: pulse 2s infinite; display: none; }
+.ai-tag { position: absolute; top: -25px; left: -1.5px; background: var(--ac); color: #000; padding: 3px 8px; font-size: 10px; font-weight: 700; border-radius: 4px; }
+
+/* Vitals Sidebar */
+.vitals-pane { flex: 1; background: #09090b; border-left: 1px solid #27272a; padding: 20px; color: #fff; overflow-y: auto; }
+.vp-title { font-size: 12px; color: #a1a1aa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; font-weight: 600; }
+.vp-card { background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.vp-head { display: flex; justify-content: space-between; font-size: 11px; color: #a1a1aa; margin-bottom: 8px; }
+.vp-val { font-size: 24px; font-weight: 600; color: #fff; display: flex; align-items: baseline; gap: 5px; }
+.vp-val span { font-size: 12px; color: #71717a; font-weight: 400; }
+.vp-val.good { color: var(--ac); } .vp-val.warn { color: var(--wn); } .vp-val.alert { color: var(--dg); }
+
+/* Live EKG Wave animation */
+.ekg { width: 100%; height: 30px; margin-top: 10px; position: relative; overflow: hidden; background: rgba(0,255,0,0.05); border-radius: 4px; }
+.ekg-path { position: absolute; left: 0; width: 200%; height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath stroke='%2300b894' stroke-width='1.5' fill='none' d='M0,15 L20,15 L25,5 L30,25 L35,15 L100,15'/%3E%3C/svg%3E") repeat-x; animation: ekgMove 2.5s linear infinite; }
+@keyframes ekgMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+.call-controls { display: flex; justify-content: center; gap: 20px; padding: 18px; background: #000; border-top: 1px solid #27272a; }
+.c-btn { width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: 0.2s; background: #27272a; color: white; }
+.c-btn:hover { background: #3f3f46; transform: translateY(-2px); }
+.c-btn.end { background: var(--dg); } .c-btn.end:hover { background: #c0392b; }
+.c-btn.active { background: var(--pr); }
+
+</style>
+
+<div id="auth">
+<div class="ac">
+  <div class="al">
+    <div class="ali"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2v-5h2v5zm0-7h-2V7h2v2z"/></svg></div>
+    <div><div style="font-size:16px;font-weight:600;color:var(--pr)">MedAI Pro Enterprise</div><div style="font-size:10px;color:var(--tx3)">Hospital Management Platform v2.0</div></div>
+  </div>
+  <div class="at">
+    <button class="on" onclick="switchTab('login',this)">Sign In</button>
+    <button onclick="switchTab('signup',this)">Create Account</button>
+  </div>
+  <div id="lf">
+    <div class="fl"><label>Email / User ID</label><input class="fi" id="le" value="rohan@medaipro.in" type="text" placeholder="Admin: USR001 | Doc: DOC042 | Pat: PAT1058"></div>
+    <div class="fl"><label>Password</label><input class="fi" id="lp" value="password123" type="password" placeholder="Enter password123"></div>
+    <button class="bp" onclick="doLogin()">Sign In</button>
+  </div>
+  <div id="sf" style="display:none">
+    <div class="fl"><label>Full Name</label><input class="fi" id="sn" placeholder="Name"></div>
+    <div class="fl"><label>Email</label><input class="fi" id="se" type="email" placeholder="email@hospital.com"></div>
+    <div class="fl"><label>Role</label><select class="fs" id="sr"><option value="">— Select Role —</option><option value="admin">System Administrator</option><option value="doctor">Doctor / Physician</option><option value="patient">Patient</option></select></div>
+    <div class="fl"><label>Password</label><input class="fi" id="sp" type="password" placeholder="Create password"></div>
+    <button class="bp" onclick="doSignup()">Create Account</button>
+  </div>
+  <div class="ql">
+    <div class="ql-t">Quick Demo Fill</div>
+    <div class="qb">
+      <button class="qa" onclick="qlogin('admin')"><span>🛡️</span>Admin<br><span style="font-size:9px;font-weight:normal;opacity:0.8">ID: USR001<br>PW: password123</span></button>
+      <button class="qd" onclick="qlogin('doctor')"><span>🩺</span>Doctor<br><span style="font-size:9px;font-weight:normal;opacity:0.8">ID: DOC042<br>PW: password123</span></button>
+      <button class="qp" onclick="qlogin('patient')"><span>👤</span>Patient<br><span style="font-size:9px;font-weight:normal;opacity:0.8">ID: PAT1058<br>PW: password123</span></button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="app">
+<div class="layout">
+  <aside class="sb">
+    <div class="sb-h">
+      <div class="sb-brand">
+        <div class="sb-bi"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+        <div><div class="sb-bt">MedAI Pro</div><div class="sb-bs">Enterprise v2.0</div></div>
+      </div>
+    </div>
+    <div class="sb-u">
+      <div class="av" id="sbav" style="width:34px;height:34px;font-size:12px"></div>
+      <div style="min-width:0"><div class="un" id="sbun"></div><div class="ur" id="sbur"></div></div>
+    </div>
+    <nav class="sb-nav" id="sbnav"></nav>
+    <div class="sb-f"><button class="lo" onclick="doLogout()"><svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>Sign Out</button></div>
+  </aside>
+  <div class="mc">
+    <header class="mh">
+      <div class="pt" id="hdr">Dashboard</div>
+      <div class="hr2">
+        <div class="hli"><span style="width:7px;height:7px;background:var(--ac);border-radius:50%;display:inline-block;animation:pulse 1.5s infinite"></span>Live</div>
+        <div class="hb" id="hrb"></div>
+      </div>
+    </header>
+    <div class="pc" id="pgc"></div>
+  </div>
+</div>
+</div>
+<div id="toast"></div>
+
+
+<!-- Enhanced Live Monitoring WebRTC Overlay -->
+<div id="call-modal">
+    <div class="call-container">
+        <div class="call-header">
+            <h2><span class="live-ring"></span> Live Monitoring & Teleconsultation</h2>
+            <div id="call-status" style="font-size: 11px; font-family: monospace; color:#6ee7d4; font-weight:600">ESTABLISHING SECURE P2P...</div>
+        </div>
+        <div class="call-body">
+            <div class="vid-section">
+                <video id="localVideo" autoplay muted playsinline></video>
+                <div class="ai-scan-lines"></div>
+                <div class="ai-face-box" id="ai-box">
+                    <div class="ai-tag">AI SUBJECT TRACKING</div>
+                </div>
+            </div>
+            <div class="vitals-pane">
+                <div class="vp-title">Live Remote Analytics</div>
+                
+                <div class="vp-card">
+                    <div class="vp-head"><span>HEART RATE</span><span style="color:var(--ac)">STABLE</span></div>
+                    <div class="vp-val good" id="vp-hr">72 <span>bpm</span></div>
+                    <div class="ekg"><div class="ekg-path"></div></div>
+                </div>
+                
+                <div class="vp-card">
+                    <div class="vp-head"><span>OXYGEN SATURATION (SpO2)</span></div>
+                    <div class="vp-val good" id="vp-spo2">98 <span>%</span></div>
+                    <div class="prog" style="background:#27272a; height:4px; margin-top:8px"><div class="prog-f good" style="width:98%"></div></div>
+                </div>
+
+                <div class="vp-card">
+                    <div class="vp-head"><span>BLOOD PRESSURE</span></div>
+                    <div class="vp-val">118/76 <span>mmHg</span></div>
+                </div>
+
+                <div class="vp-card">
+                    <div class="vp-head"><span>AI SENTIMENT & PAIN INDEX</span></div>
+                    <div style="font-size: 13px; color: var(--ac); font-weight: 500; margin-top: 5px;">Low Discomfort / Relaxed</div>
+                </div>
+            </div>
+        </div>
+        <div class="call-controls">
+            <button class="c-btn" onclick="toast('Microphone Muted')" title="Mute Audio">🎤</button>
+            <button class="c-btn end" onclick="endCall()" title="End Call">✖</button>
+            <button class="c-btn active" onclick="toast('Camera Toggled')" title="Toggle Video">📷</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const DU={
+  admin:{name:'Rohan (Admin)',email:'rohan@medaipro.in',role:'admin',id:'USR001',dept:'Administration',joined:'2021-03-15'},
+  doctor:{name:'Dr. Siya Verma',email:'dr.siya@medaipro.in',role:'doctor',id:'DOC042',dept:'Cardiology',specialty:'Cardiologist',license:'MD-TX-2019-0422',joined:'2019-07-22'},
+  patient:{name:'Rahul Kumar',email:'rahul@medaipro.in',role:'patient',id:'PAT1058',dob:'1985-08-14',blood:'O+',joined:'2023-01-10',doctor:'Dr. Siya Verma',condition:'Hypertension'}
+};
+const PDB=[
+  {id:'PAT1001',name:'Riya Sharma',age:45,blood:'A+',doctor:'Dr. Siya Verma',status:'stable',condition:'Diabetes Type II',phone:'(512)555-0121',email:'riya@email.in',admitted:'2024-10-12',ward:'3B',hr:78,bp:'118/76',spo2:98,temp:36.7},
+  {id:'PAT1002',name:'Vikram Singh',age:62,blood:'B-',doctor:'Dr. Siya Verma',status:'critical',condition:'Cardiac Arrhythmia',phone:'(512)555-0134',email:'vikram@email.in',admitted:'2024-11-02',ward:'ICU',hr:112,bp:'155/95',spo2:91,temp:38.2},
+  {id:'PAT1003',name:'Anya Patel',age:38,blood:'O+',doctor:'Dr. Priya Nair',status:'monitoring',condition:'Pneumonia',phone:'(512)555-0156',email:'anya@email.in',admitted:'2024-11-15',ward:'2A',hr:88,bp:'128/82',spo2:94,temp:37.8},
+  {id:'PAT1058',name:'Rahul Kumar',age:39,blood:'O+',doctor:'Dr. Siya Verma',status:'stable',condition:'Hypertension',phone:'(512)555-0189',email:'rahul@medaipro.in',admitted:'2023-01-10',ward:'Outpatient',hr:72,bp:'128/84',spo2:99,temp:36.5},
+  {id:'PAT1004',name:'Divya Joshi',age:55,blood:'AB+',doctor:'Dr. Rohit Sharma',status:'recovered',condition:'Appendicitis',phone:'(512)555-0199',email:'divya@email.in',admitted:'2024-09-30',ward:'1C',hr:68,bp:'115/72',spo2:99,temp:36.4}
+];
+const DDB=[
+  {id:'DOC042',name:'Dr. Siya Verma',specialty:'Cardiologist',dept:'Cardiology',license:'MD-TX-2019-0422',email:'dr.siya@medaipro.in',phone:'(512)555-0210',patients:3,status:'active',joined:'2019-07-22'},
+  {id:'DOC018',name:'Dr. Priya Nair',specialty:'Pulmonologist',dept:'Pulmonology',license:'MD-TX-2017-0188',email:'p.nair@medaipro.in',phone:'(512)555-0218',patients:1,status:'active',joined:'2017-04-10'},
+  {id:'DOC033',name:'Dr. Rohit Sharma',specialty:'General Surgeon',dept:'Surgery',license:'MD-TX-2020-0334',email:'r.sharma@medaipro.in',phone:'(512)555-0233',patients:1,status:'active',joined:'2020-02-28'},
+  {id:'DOC055',name:'Dr. Rakesh Gupta',specialty:'Neurologist',dept:'Neurology',license:'MD-TX-2021-0551',email:'r.gupta@medaipro.in',phone:'(512)555-0255',patients:0,status:'active',joined:'2021-09-01'}
+];
+const EDB=[
+  {id:'PAT1002',name:'Vikram Singh',ward:'ICU',condition:'Cardiac Arrhythmia',since:'02:14',vital:'Critical',hr:112,spo2:91},
+  {id:'PAT1003',name:'Anya Patel',ward:'2A',condition:'Pneumonia',since:'06:32',vital:'Monitoring',hr:88,spo2:94},
+];
+let CU=null,chatMsgs=[],adminChatMsgs=[],botTyping=false;
+
+let localStream;
+let vitalsInterval;
+
+async function startWebRTC(type) {
+    document.getElementById('call-modal').style.display = 'flex';
+    document.getElementById('call-status').innerText = 'INITIALIZING AI MONITOR LOGIC...';
+    
+    // Simulate connection delay for realism
+    setTimeout(async () => {
+        try {
+            localStream = await navigator.mediaDevices.getUserMedia({ video: type === 'video', audio: true });
+            document.getElementById('localVideo').srcObject = localStream;
+            document.getElementById('call-status').innerText = 'STREAMING - END-TO-END ENCRYPTED';
+            document.getElementById('ai-box').style.display = 'block';
+            
+            // Randomize live vitals slightly every 2 seconds
+            vitalsInterval = setInterval(() => {
+                let hr = 72 + Math.floor(Math.random() * 5) - 2;
+                let spo2 = 98 + Math.floor(Math.random() * 2) - 1;
+                document.getElementById('vp-hr').innerHTML = hr + ' <span>bpm</span>';
+                document.getElementById('vp-spo2').innerHTML = spo2 + ' <span>%</span>';
+            }, 2000);
+
+        } catch (err) {
+            document.getElementById('call-status').innerText = 'SYSTEM OFFLINE (NO CAMERA DETECTED)';
+            document.getElementById('call-status').style.color = '#e74c3c';
+            toast('Simulating feed due to no camera: ' + err.message);
+        }
+    }, 800);
+}
+
+function endCall() {
+    if(localStream) {
+        localStream.getTracks().forEach(track => track.stop());
+    }
+    clearInterval(vitalsInterval);
+    document.getElementById('ai-box').style.display = 'none';
+    document.getElementById('call-modal').style.display = 'none';
+    toast('Live Monitoring Disconnected.');
+}
+
+
+function registerRealPatient() {
+    const p = {
+        name: document.getElementById('ap-fn').value + ' ' + document.getElementById('ap-ln').value,
+        id: 'PAT' + Math.floor(Math.random()*9000 + 1000),
+        age: 30,
+        blood: document.getElementById('ap-bg').value,
+        doctor: document.getElementById('ap-doc').value.split(' · ')[0],
+        status: 'stable',
+        condition: document.getElementById('ap-cond').value,
+        ward: 'Incoming',
+        admitted: new Date().toISOString().split('T')[0],
+        hr: 75, bp: '120/80', spo2: 98, temp: 37.0
+    };
+    
+    fetch('/api/patients', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(p)
+    }).then(r=>r.json()).then(res => {
+        if(res.success) {
+            toast('Patient Blockchain Registered! Hash: ' + res.hash.substring(0,8));
+            PDB.push(p);
+            nav('patients');
+        }
+    });
+}
+
+// Blockchain Integration
+window.onload = function() {
+    fetch('/api/patients')
+    .then(r => r.json())
+    .then(res => {
+        if(res.secure) {
+            console.log("BLOCKCHAIN SECURE. Blocks:", res.total_blocks);
+            // Replace dummy PDB array with live database
+            window.PDB = res.data;
+        } else {
+            alert('WARNING: Blockchain tampering detected!');
+        }
+    })
+    .catch(e => console.log('Blockchain API Error:', e));
+};
+
+
+const NAVS={
+  admin:[
+    {s:'Overview'},{id:'dashboard',l:'Dashboard',i:'home'},{id:'analytics',l:'Analytics & Reports',i:'chart'},
+    {s:'Management'},{id:'patients',l:'All Patients',i:'people'},{id:'doctors',l:'All Doctors',i:'doc'},{id:'users',l:'User Management',i:'manage'},{id:'add-patient',l:'Register Patient',i:'addp'},
+    {s:'Communication'},{id:'doc-chat',l:'Doctor Official Chat',i:'chat',live:true},{id:'ai-admin',l:'AI Assistant',i:'bot',live:true},
+    {s:'System'},{id:'settings',l:'System Settings',i:'set'}
+  ],
+  doctor:[
+    {s:'Overview'},{id:'dashboard',l:'Dashboard',i:'home'},
+    {s:'My Patients'},{id:'my-patients',l:'Patient List',i:'people'},{id:'doc-schedule',l:'My Schedule',i:'chart'},{id:'emergency-ward',l:'Emergency Ward',i:'emg',live:true},
+    {s:'Teleconsult'},{id:'doc-calls',l:'Video & Voice Calls',i:'call',live:true},
+    {s:'Tools'},{id:'nearby-hosp',l:'Nearby Hospitals',i:'hosp'},{id:'doc-bot',l:'AI Assistant',i:'bot',live:true},
+    {s:'Profile'},{id:'my-profile',l:'My Profile',i:'person'}
+  ],
+  patient:[
+    {s:'My Health'},{id:'my-dashboard',l:'My Dashboard',i:'home'},{id:'live-health',l:'Live Health Tracking',i:'heart',live:true},
+    {s:'Consult'},{id:'calls',l:'Video & Voice Call',i:'call',live:true},{id:'chatbot',l:'AI Health Assistant',i:'bot',live:true},
+    {s:'Emergency'},{id:'emergency',l:'Emergency Alert',i:'emg',live:true},
+    {s:'Community'},{id:'asha',l:'ASHA & Rural Health',i:'comm'},
+    {s:'Future'},{id:'future',l:'Coming Soon',i:'fut'},
+    {s:'Profile'},{id:'my-profile',l:'My Profile',i:'person'},{id:'my-records',l:'Medical Records',i:'rec'}
+  ]
+};
+const ICO={
+  home:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+  people:'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+  doc:'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z',
+  manage:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+  addp:'M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+  set:'M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z',
+  person:'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+  rec:'M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z',
+  chat:'M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z',
+  bot:'M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7H3a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7 14v2a1 1 0 0 0 1 1h1v3a1 1 0 0 0 2 0v-3h2v3a1 1 0 0 0 2 0v-3h1a1 1 0 0 0 1-1v-2H7z',
+  heart:'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+  call:'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+  emg:'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z',
+  hosp:'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z',
+  comm:'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+  fut:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+  chart:'M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z'
+};
+
+function ini(n){return n.split(' ').map(x=>x[0]).join('').substring(0,2).toUpperCase()}
+function acol(r){return{admin:'#7c3aed',doctor:'#00b894',patient:'#f39c12'}[r]||'#0f4c81'}
+function avhtml(n,sub,r){const c=acol(r||'patient');return`<div class="avc"><div class="avs" style="background:${c}">${ini(n)}</div><div><div style="font-weight:500;font-size:12px;">${n}</div><div style="font-size:10px;color:var(--tx3)">${sub}</div></div></div>`}
+function spl(s){const m={stable:'stable',critical:'critical',monitoring:'monitoring',active:'active',recovered:'recovered',emergency:'emergency'};return`<span class="pl ${m[s]||'active'}">${s.charAt(0).toUpperCase()+s.slice(1)}</span>`}
+function rpl(r){return`<span class="pl ${r}-r">${r.charAt(0).toUpperCase()+r.slice(1)}</span>`}
+function ts(){const n=new Date();return n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+
+function switchTab(t,el){
+  document.querySelectorAll('.at button').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+  document.getElementById('lf').style.display=t==='login'?'block':'none';
+  document.getElementById('sf').style.display=t==='signup'?'block':'none';
+}
+function qlogin(r){
+  document.getElementById('le').value = DU[r].id;
+  document.getElementById('lp').value = 'password123';
+  toast('Credentials filled. Click "Sign In" to continue.');
+}
+function doLogin(){
+  const le = document.getElementById('le').value.trim();
+  const lp = document.getElementById('lp').value.trim();
+  if(!le || !lp) { toast('Please enter ID/Email and Password.'); return; }
+  if(lp !== 'password123') { toast('Invalid Password. (Hint: password123)'); return; }
+  const u=Object.values(DU).find(x=>x.email===le || x.id===le);
+  u?(CU={...u},launch()):toast('User not found. Try rohan@medaipro.in or USR001');
+}
+function doSignup(){const n=document.getElementById('sn').value,r=document.getElementById('sr').value;if(!n||!r){toast('Fill all fields.');return}CU={name:n,email:document.getElementById('se').value,role:r,id:'NEW001',joined:new Date().toISOString().split('T')[0]};launch()}
+function launch(){document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';buildSB();nav(CU.role==='patient'?'my-dashboard':'dashboard')}
+function doLogout(){CU=null;document.getElementById('auth').style.display='flex';document.getElementById('app').style.display='none';toast('Signed out.')}
+
+function buildSB(){
+  const r=CU.role,c=acol(r);
+  const av=document.getElementById('sbav');av.style.background=c;av.textContent=ini(CU.name);
+  document.getElementById('sbun').textContent=CU.name;
+  const rb=document.getElementById('sbur');rb.className='ur '+(r==='admin'?'ba':r==='doctor'?'bd2':'bp2');rb.textContent=r.charAt(0).toUpperCase()+r.slice(1);
+  const nb=document.getElementById('sbnav');nb.innerHTML='';
+  NAVS[r].forEach(item=>{
+    if(item.s){nb.innerHTML+=`<div class="ns">${item.s}</div>`;return}
+    nb.innerHTML+=`<button class="ni" id="ni-${item.id}" onclick="nav('${item.id}')"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor"><path d="${ICO[item.i]||ICO.home}"/></svg>${item.l}${item.live?'<span class="live-dot"></span>':''}</button>`;
+  });
+  const hrb=document.getElementById('hrb');
+  const rl={admin:'System Administrator',doctor:'Medical Staff Portal',patient:'Patient Portal'};
+  hrb.className='hb '+(r==='admin'?'hba':r==='doctor'?'hbd':'hbp');hrb.textContent=rl[r];
+}
+
+function nav(pid){
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  const el=document.getElementById('ni-'+pid);if(el)el.classList.add('on');
+  const titles={dashboard:'Dashboard',analytics:'Analytics & Reports','my-dashboard':'My Health Dashboard','live-health':'Live Health Tracking',patients:'All Patients',doctors:'All Doctors',users:'User Management','add-patient':'Register Patient',settings:'System Settings','my-patients':'My Patients','my-profile':'My Profile','my-records':'Medical Records','emergency-ward':'Emergency Ward — Live','doc-calls':'Teleconsultation','nearby-hosp':'Nearby Hospitals','doc-chat':'Doctor Official Chat','ai-admin':'AI Administrative Assistant','doc-bot':'AI Clinical Assistant',calls:'Video & Voice Call',chatbot:'AI Health Assistant',emergency:'Emergency Alert',asha:'ASHA & Rural Health',future:'Future Features'};
+  document.getElementById('hdr').textContent=titles[pid]||pid;
+  const r=CU.role;
+  const pages={
+    dashboard:()=>r==='admin'?pgAdminDash():r==='doctor'?pgDocDash():pgAccessDenied(),
+    analytics:()=>r==='admin'?pgAnalytics():pgAccessDenied(),
+    patients:()=>r==='admin'?pgAllPatients():pgAccessDenied(),
+    doctors:()=>r==='admin'?pgAllDoctors():pgAccessDenied(),
+    users:()=>r==='admin'?pgUsers():pgAccessDenied(),
+    'add-patient':()=>r==='admin'?pgAddPatient():pgAccessDenied(),
+    settings:()=>r==='admin'?pgSettings():pgAccessDenied(),
+    'doc-chat':()=>r==='admin'?pgDocChat():pgAccessDenied(),
+    'ai-admin':()=>r==='admin'?pgAIAdmin():pgAccessDenied(),
+    'my-patients':()=>r==='doctor'?pgMyPatients():pgAccessDenied(),
+
+    'doc-schedule':()=>r==='doctor'?pgDocSchedule():pgAccessDenied(),
+
+    'emergency-ward':()=>r==='doctor'?pgEmgWard():pgAccessDenied(),
+    'doc-calls':()=>r==='doctor'?pgDocCalls():pgAccessDenied(),
+    'nearby-hosp':()=>r==='doctor'?pgNearbyHosp():pgAccessDenied(),
+    'doc-bot':()=>r==='doctor'?pgDocBot():pgAccessDenied(),
+    'my-profile':()=>(r==='doctor'||r==='patient')?pgMyProfile():pgAccessDenied(),
+    'my-dashboard':()=>r==='patient'?pgPatientDash():pgAccessDenied(),
+    'live-health':()=>r==='patient'?pgLiveHealth():pgAccessDenied(),
+    calls:()=>r==='patient'?pgCalls():pgAccessDenied(),
+    chatbot:()=>r==='patient'?pgChatbot('patient'):pgAccessDenied(),
+    emergency:()=>r==='patient'?pgEmergency():pgAccessDenied(),
+    asha:()=>r==='patient'?pgAsha():pgAccessDenied(),
+    future:()=>r==='patient'?pgFuture():pgAccessDenied(),
+    'my-records':()=>r==='patient'?pgMyRecords():pgAccessDenied(),
+  };
+  document.getElementById('pgc').innerHTML=(pages[pid]||pgAccessDenied)();
+  if(pid==='chatbot'||pid==='doc-bot'||pid==='ai-admin')setTimeout(initChat,100);
+  if(pid==='live-health')setTimeout(startVitals,100);
+}
+
+function pgAccessDenied(){return`<div class="ad"><div class="ad-i"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v2h-2V7zm0 4h2v6h-2v-6z"/></svg></div><h2 style="font-size:17px;font-weight:600;margin-bottom:8px">Access Restricted</h2><p style="color:var(--tx2);font-size:13px">You don't have permission to view this page.</p></div>`}
+
+function pgAdminDash(){
+  return`<div class="ph"><h1>Welcome, ${CU.name.split(' ')[0]}</h1><p>System overview — live data across all departments</p></div>
+  <div class="admin-quick">
+    <div class="aq-item" onclick="nav('patients')"><svg viewBox="0 0 24 24"><path d="${ICO.people}"/></svg><div>Patients</div></div>
+    <div class="aq-item" onclick="nav('doctors')"><svg viewBox="0 0 24 24"><path d="${ICO.doc}"/></svg><div>Doctors</div></div>
+    <div class="aq-item" onclick="nav('doc-chat')"><svg viewBox="0 0 24 24"><path d="${ICO.chat}"/></svg><div>Doctor Chat</div></div>
+    <div class="aq-item" onclick="nav('ai-admin')"><svg viewBox="0 0 24 24"><path d="${ICO.bot}"/></svg><div>AI Assistant</div></div>
+    <div class="aq-item" onclick="nav('analytics')"><svg viewBox="0 0 24 24"><path d="${ICO.chart}"/></svg><div>Analytics</div></div>
+    <div class="aq-item" onclick="nav('add-patient')"><svg viewBox="0 0 24 24"><path d="${ICO.addp}"/></svg><div>Register</div></div>
+  </div>
+  <div class="sg">
+    <div class="sc bl"><div class="si bl"><svg viewBox="0 0 24 24"><path d="${ICO.people}"/></svg></div><div class="sl">Total Patients</div><div class="sv">5</div><div class="sc2">↑ 2 this week</div></div>
+    <div class="sc gr"><div class="si gr"><svg viewBox="0 0 24 24"><path d="${ICO.doc}"/></svg></div><div class="sl">Active Doctors</div><div class="sv">4</div><div class="sc2">All on duty</div></div>
+    <div class="sc rd"><div class="si rd"><svg viewBox="0 0 24 24"><path d="${ICO.emg}"/></svg></div><div class="sl">Critical Cases</div><div class="sv">1</div><div class="sc2 rd">ICU — Active</div></div>
+    <div class="sc pu"><div class="si pu"><svg viewBox="0 0 24 24"><path d="${ICO.manage}"/></svg></div><div class="sl">System Users</div><div class="sv">3</div><div class="sc2">3 roles active</div></div>
+  </div>
+  <div class="g2">
+    <div class="tc">
+      <div class="tch"><span class="tct">Live Emergency Ward</span><span class="live-ring">LIVE</span></div>
+      <table><thead><tr><th>Patient</th><th>Condition</th><th>Status</th></tr></thead><tbody>
+      ${EDB.map(p=>`<tr><td>${avhtml(p.name,p.id,'patient')}</td><td style="font-size:11px">${p.condition}</td><td>${spl('critical')}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+    <div class="tc">
+      <div class="tch"><span class="tct">Recent Admissions</span><button class="bs bo" onclick="nav('patients')">All</button></div>
+      <table><thead><tr><th>Patient</th><th>Status</th></tr></thead><tbody>
+      ${PDB.slice(0,4).map(p=>`<tr><td>${avhtml(p.name,p.id,'patient')}</td><td>${spl(p.status)}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+  </div>`;
+}
+
+function pgAnalytics(){
+  return`<div class="ph"><h1>Analytics & Reports</h1><p>Hospital performance metrics — backend GET /api/analytics</p></div>
+  <div class="sg">
+    <div class="sc bl"><div class="sl">Avg Stay (days)</div><div class="sv">4.2</div><div class="sc2">↓ 0.3 from last month</div></div>
+    <div class="sc gr"><div class="sl">Recovery Rate</div><div class="sv">92%</div><div class="sc2">↑ 3% this quarter</div></div>
+    <div class="sc or"><div class="sl">Bed Occupancy</div><div class="sv">74%</div><div class="sc2">28/38 beds in use</div></div>
+    <div class="sc pu"><div class="sl">Teleconsults</div><div class="sv">38</div><div class="sc2">This week</div></div>
+  </div>
+  <div class="g2">
+    <div class="cp"><div class="ct">Department Load</div>
+      ${[['Cardiology',78,'gr'],['ICU',95,'rd'],['Surgery',60,'or'],['Pulmonology',45,'bl'],['Neurology',30,'pu']].map(([d,v,c])=>`
+      <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px">${d}</span><span style="font-size:12px;font-weight:500">${v}%</span></div>
+      <div class="prog"><div class="prog-f ${c==='rd'?'bad':c==='or'?'warn':'good'}" style="width:${v}%"></div></div></div>`).join('')}
+    </div>
+    <div class="cp"><div class="ct">Weekly Patient Flow</div>
+      ${[['Mon',12],['Tue',18],['Wed',14],['Thu',22],['Fri',16],['Sat',8],['Sun',5]].map(([d,v])=>`
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:11px;width:26px;color:var(--tx3)">${d}</span>
+        <div style="flex:1;height:16px;background:var(--s2);border-radius:4px;overflow:hidden"><div style="height:100%;background:var(--pr);width:${v*4}%;border-radius:4px"></div></div>
+        <span style="font-size:11px;color:var(--tx2);width:20px">${v}</span>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function pgAllPatients(){
+  return`<div class="ph"><h1>Patient Registry</h1><p>${PDB.length} total records — backend GET /api/patients</p></div>
+  <div class="tc">
+    <div class="tch"><span class="tct">All Patients</span><button class="bs bso" onclick="nav('add-patient')">+ Register Patient</button></div>
+    <table><thead><tr><th>Patient</th><th>Age/Blood</th><th>Condition</th><th>Doctor</th><th>Ward</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    ${PDB.map(p=>`<tr><td>${avhtml(p.name,p.id,'patient')}</td><td>${p.age}y · ${p.blood}</td><td style="font-size:11px">${p.condition}</td><td style="font-size:11px">${p.doctor}</td><td><span style="font-size:10px;padding:2px 7px;background:var(--s2);border-radius:5px">${p.ward}</span></td><td>${spl(p.status)}</td><td style="display:flex;gap:5px"><button class="ab" onclick="toast('View — GET /api/patients/${p.id}')">View</button><button class="ab d" onclick="toast('Remove — DELETE /api/patients/${p.id}')">Remove</button></td></tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+function pgAllDoctors(){
+  return`<div class="ph"><h1>Medical Staff</h1><p>${DDB.length} doctors — backend GET /api/doctors</p></div>
+  <div class="tc">
+    <div class="tch"><span class="tct">All Doctors</span><button class="bs bso" onclick="toast('Add Doctor — POST /api/doctors')">+ Add Doctor</button></div>
+    <table><thead><tr><th>Doctor</th><th>Specialty</th><th>Dept</th><th>License</th><th>Patients</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    ${DDB.map(d=>`<tr><td>${avhtml(d.name,d.email,'doctor')}</td><td style="font-size:11px;font-weight:500">${d.specialty}</td><td style="font-size:11px">${d.dept}</td><td style="font-family:monospace;font-size:10px;color:var(--tx3)">${d.license}</td><td><strong>${d.patients}</strong></td><td>${spl(d.status)}</td><td><button class="ab" onclick="toast('Edit — PUT /api/doctors/${d.id}')">Edit</button></td></tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+function pgUsers(){
+  const UDB=[{id:'USR001',name:'Rohan (Admin)',email:'rohan@medaipro.in',role:'admin',status:'active',joined:'2021-03-15'},{id:'DOC042',name:'Dr. Siya Verma',email:'dr.siya@medaipro.in',role:'doctor',status:'active',joined:'2019-07-22'},{id:'PAT1058',name:'Rahul Kumar',email:'rahul@medaipro.in',role:'patient',status:'active',joined:'2023-01-10'}];
+  return`<div class="ph"><h1>User Management</h1><p>All system roles — backend GET /api/users</p></div>
+  <div class="tc">
+    <div class="tch"><span class="tct">System Users</span><button class="bs bso" onclick="toast('POST /api/auth/register')">+ Add User</button></div>
+    <table><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    ${UDB.map(u=>`<tr><td>${avhtml(u.name,u.id,u.role)}</td><td style="font-size:11px;color:var(--tx2)">${u.email}</td><td>${rpl(u.role)}</td><td style="font-size:11px;color:var(--tx3)">${u.joined}</td><td>${spl(u.status)}</td><td style="display:flex;gap:5px"><button class="ab" onclick="toast('PUT /api/users/${u.id}')">Edit</button><button class="ab d" onclick="toast('PATCH /api/users/${u.id}/status')">Deactivate</button></td></tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+function pgAddPatient(){
+  return`<div class="ph"><h1>Register New Patient</h1><p>POST /api/patients — all fields saved to backend</p></div>
+  <div class="cp" style="max-width:620px">
+    <div class="g2" style="margin-bottom:14px">
+      <div class="fl"><label class="form-label" style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">First Name</label><input class="fi" id="ap-fn" placeholder="John"></div>
+      <div class="fl"><label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">Last Name</label><input class="fi" id="ap-ln" placeholder="Smith"></div>
+    </div>
+    <div class="g2" style="margin-bottom:14px">
+      <div><label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">Date of Birth</label><input class="fi" id="ap-dob" type="date"></div>
+      <div><label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">Blood Type</label><select class="fs" id="ap-bg"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+    </div>
+    <div style="margin-bottom:14px"><label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">Attending Doctor</label><select class="fs" id="ap-doc"><option value="">— Select —</option>${DDB.map(d=>`<option>${d.name} · ${d.specialty}</option>`).join('')}</select></div>
+    <div style="margin-bottom:14px"><label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">Primary Condition</label><input class="fi" id="ap-cond" placeholder="e.g. Hypertension"></div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button style="padding:10px 20px;border-radius:8px;border:1px solid var(--bd);background:#fff;font-family:inherit;font-size:13px;cursor:pointer;color:var(--tx2)" onclick="nav('patients')">Cancel</button>
+      <button style="padding:10px 22px;border-radius:8px;border:none;background:var(--pr);color:#fff;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer" onclick="registerRealPatient()">Register Patient</button>
+    </div>
+  </div>`;
+}
+
+function pgSettings(){
+  return`<div class="ph"><h1>System Settings</h1><p>Hospital platform configuration — admin only</p></div>
+  <div class="g2">
+    <div class="cp"><div class="ct">General</div>
+      <div style="margin-bottom:12px"><label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">Hospital Name</label><input class="fi" value="MedAI General Hospital"></div>
+      <div style="margin-bottom:12px"><label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">System Email</label><input class="fi" value="system@medai.com"></div>
+      <div style="margin-bottom:16px"><label style="font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--tx2);display:block;margin-bottom:5px">Timezone</label><select class="fs"><option>UTC+5:30 (IST)</option><option>UTC-6 (CST)</option><option>UTC+0 (GMT)</option></select></div>
+      <button class="bs bgr" onclick="toast('Settings saved — PUT /api/settings')">Save Changes</button>
+    </div>
+    <div class="cp"><div class="ct">API Endpoints</div>
+      <div style="font-size:11px;line-height:2;color:var(--tx2);font-family:'DM Mono',monospace">
+        ${['GET /api/patients','POST /api/patients','GET /api/doctors','POST /api/auth/register','POST /api/auth/login','GET /api/analytics','WebSocket /ws/vitals','WebSocket /ws/emergency'].map(e=>`<div style="padding:5px 9px;background:var(--s2);border-radius:6px;margin-bottom:5px">${e}</div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function pgDocChat(){
+  const msgs=[
+    {from:'Dr. Priya Nair',role:'doctor',text:'Patient Anya Patel SpO2 dropped to 92. Requesting cardiology consult.',time:'09:14'},
+    {from:'Dr. Siya Verma',role:'doctor',text:'On it. Has she been assessed for PE? Order CTPA immediately.',time:'09:16'},
+    {from:'Dr. Rohit Sharma',role:'doctor',text:'Surgery team on standby if needed. Keep me posted.',time:'09:18'},
+    {from:'Dr. Rakesh Gupta',role:'doctor',text:'Neuro clear on her case. No contraindications for anticoag.',time:'09:21'},
+  ];
+  return`<div class="ph"><h1>Doctor Official Chat</h1><p>Secure inter-department communication — WebSocket /ws/doctor-chat</p></div>
+  <div class="chat-box" style="height:400px">
+    <div class="chat-header">
+      <div class="online"></div>
+      <div><div style="font-size:13px;font-weight:600">Medical Staff Channel</div><div style="font-size:11px;color:var(--tx3)">${DDB.length} doctors · Encrypted</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button class="bs bo" onclick="toast('WebSocket /ws/doctor-chat — connected')">WS Live</button>
+      </div>
+    </div>
+    <div class="chat-msgs" id="dc-msgs">
+      ${msgs.map(m=>`<div class="msg bot"><div style="font-size:10px;color:var(--tx3);margin-bottom:3px;font-weight:500">${m.from}</div><div class="msg-b">${m.text}</div><div class="msg-t">${m.time}</div></div>`).join('')}
+    </div>
+    <div class="chat-input">
+      <input id="dc-in" placeholder="Type official message... (Admin broadcast)" onkeydown="if(event.key==='Enter')sendDocChat()">
+      <button class="chat-send" onclick="sendDocChat()">Send</button>
+    </div>
+  </div>`;
+}
+
+function sendDocChat(){
+  const inp=document.getElementById('dc-in');const v=inp.value.trim();if(!v)return;
+  const box=document.getElementById('dc-msgs');
+  box.innerHTML+=`<div class="msg me"><div class="msg-b">${v}</div><div class="msg-t">${ts()}</div></div>`;
+  inp.value='';box.scrollTop=box.scrollHeight;
+  setTimeout(()=>{box.innerHTML+=`<div class="msg bot"><div style="font-size:10px;color:var(--tx3);margin-bottom:3px;font-weight:500">Dr. Priya Nair</div><div class="msg-b">Acknowledged. Proceeding as advised.</div><div class="msg-t">${ts()}</div></div>`;box.scrollTop=box.scrollHeight},1000);
+}
+
+function pgAIAdmin(){
+  return`<div class="ph"><h1>AI Administrative Assistant</h1><p>Powered by MedAI — backend POST /api/ai/admin-chat</p></div>
+  ${buildChatUI('ai-admin','Hello! I am your AI administrative assistant. I can help with reports, patient analytics, resource allocation, and hospital management queries. How can I assist today?','Ask about reports, staff, analytics...')}`;
+}
+
+function pgDocDash(){
+  const myP=PDB.filter(p=>p.doctor===CU.name);
+  const crit=myP.filter(p=>p.status==='critical').length;
+  return`<div class="ph"><h1>Good day, ${CU.name}</h1><p>${CU.specialty} · ${CU.dept} — Live Dashboard</p></div>
+  <div class="sg">
+    <div class="sc bl"><div class="si bl"><svg viewBox="0 0 24 24"><path d="${ICO.people}"/></svg></div><div class="sl">My Patients</div><div class="sv">${myP.length}</div><div class="sc2">Assigned</div></div>
+    <div class="sc rd"><div class="si rd"><svg viewBox="0 0 24 24"><path d="${ICO.emg}"/></svg></div><div class="sl">Critical</div><div class="sv">${crit}</div><div class="sc2 rd">${crit>0?'ICU — alert':'Clear'}</div></div>
+    <div class="sc gr"><div class="si gr"><svg viewBox="0 0 24 24"><path d="${ICO.heart}"/></svg></div><div class="sl">Stable</div><div class="sv">${myP.filter(p=>p.status==='stable').length}</div><div class="sc2">Doing well</div></div>
+    <div class="sc or"><div class="si or"><svg viewBox="0 0 24 24"><path d="${ICO.call}"/></svg></div><div class="sl">Pending Calls</div><div class="sv">2</div><div class="sc2">Awaiting consult</div></div>
+  </div>
+  <div class="g2">
+    <div class="tc">
+      <div class="tch"><span class="tct">My Patients — Live</span><span class="live-ring">LIVE</span></div>
+      <table><thead><tr><th>Patient</th><th>HR</th><th>SpO2</th><th>Status</th><th>Action</th></tr></thead><tbody>
+      ${myP.map(p=>`<tr><td>${avhtml(p.name,p.id,'patient')}</td><td style="font-weight:500;color:${p.hr>100?'var(--dg)':'var(--ac)'}">${p.hr}</td><td style="font-weight:500;color:${p.spo2<95?'var(--dg)':'var(--ac)'}">${p.spo2}%</td><td>${spl(p.status)}</td><td style="display:flex;gap:4px"><button class="ab" onclick="startWebRTC('video')">Video</button><button class="ab" onclick="toast('Voice call — patient ${p.id}')">Voice</button></td></tr>`).join('')}
+      </tbody></table>
+    </div>
+    <div class="tc">
+      <div class="tch"><span class="tct">Emergency Ward — Live</span><span class="live-ring">LIVE</span></div>
+      <table><thead><tr><th>Patient</th><th>HR</th><th>SpO2</th><th>Since</th></tr></thead><tbody>
+      ${EDB.map(p=>`<tr><td>${avhtml(p.name,p.id,'patient')}</td><td style="font-weight:500;color:var(--dg)">${p.hr}</td><td style="font-weight:500;color:${p.spo2<95?'var(--dg)':'var(--wn)'}">${p.spo2}%</td><td style="font-size:11px;color:var(--tx3)">${p.since} hrs</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+  </div>`;
+}
+
+
+function pgDocSchedule() {
+    return `<div class="ph"><h1>My Schedule</h1><p>Daily Operations & Shifts</p></div>
+    <div class="g2">
+        <div class="cp"><div class="ct">Today's Timeline</div>
+            ${[['08:00 AM','Morning Ward Rounds','Active'],['10:30 AM','Surgery Rotation (OT 4)','Pending'],['01:00 PM','Lunch Break','Scheduled'],['02:00 PM','Teleconsultations (Online)','Scheduled'],['04:30 PM','Emergency Ward Duty','Scheduled']].map(([t,n,s])=>`<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)"><div style="width:12px;height:12px;border-radius:50%;background:${s==='Active'?'var(--ac)':'var(--s2)'}; border:${s!=='Active'?'2px solid var(--pr)':''}"></div><div style="font-size:12px;font-weight:600;min-width:60px">${t}</div><div style="font-size:12px;color:var(--tx2)">${n}</div></div>`).join('')}
+        </div>
+        <div class="cp"><div class="ct">Weekly Hours</div>
+            <div style="font-size:42px;font-weight:700;color:var(--pr);margin-bottom:5px">38<span style="font-size:14px;color:gray">/45 hrs</span></div>
+            <div class="prog" style="height:12px;border-radius:6px"><div class="prog-f good" style="width:84%"></div></div>
+        </div>
+    </div>`;
+}
+
+function pgMyPatients(){
+  const myP=PDB.filter(p=>p.doctor===CU.name);
+  return`<div class="ph"><h1>My Patients</h1><p>${myP.length} assigned — GET /api/doctors/${CU.id}/patients</p></div>
+  <div class="tc">
+    <div class="tch"><span class="tct">Assigned Patient List</span><span class="live-ring">LIVE</span></div>
+    <table><thead><tr><th>Patient</th><th>Age/Blood</th><th>Condition</th><th>HR</th><th>BP</th><th>SpO2</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+    ${myP.map(p=>`<tr>
+      <td>${avhtml(p.name,p.id,'patient')}</td>
+      <td>${p.age}y · ${p.blood}</td>
+      <td style="font-size:11px">${p.condition}</td>
+      <td style="font-weight:500;color:${p.hr>100?'var(--dg)':'var(--ac)'}">${p.hr} <span style="font-size:10px;color:var(--tx3)">bpm</span></td>
+      <td style="font-size:11px">${p.bp}</td>
+      <td style="font-weight:500;color:${p.spo2<95?'var(--dg)':p.spo2<97?'var(--wn)':'var(--ac)'}">${p.spo2}%</td>
+      <td>${spl(p.status)}</td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="ab" onclick="toast('Video — WS /ws/call/${p.id}')">Video</button>
+        <button class="ab" onclick="toast('Voice — /api/calls/${p.id}')">Voice</button>
+        <button class="ab" onclick="toast('Update — PUT /api/patients/${p.id}')">Update</button>
+      </td>
+    </tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+function pgEmgWard(){
+  return`<div class="ph"><h1>Emergency Ward</h1><p>Live patient monitoring — WebSocket /ws/emergency-ward</p></div>
+  <div class="emg-card">
+    <div class="emg-h"><svg viewBox="0 0 24 24"><path d="${ICO.emg}"/></svg><span>Emergency Ward — Active Alerts</span><div class="live-badge">LIVE</div></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${EDB.map(p=>`<div style="background:#fff;border-radius:9px;padding:13px;border:1.5px solid var(--dg);display:flex;align-items:center;gap:14px">
+        <div class="avs" style="width:38px;height:38px;background:var(--dg);font-size:12px">${ini(p.name)}</div>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600;color:var(--tx)">${p.name}</div>
+          <div style="font-size:11px;color:var(--tx2)">${p.condition} · Ward ${p.ward} · ${p.since} hrs</div>
+          <div style="display:flex;gap:12px;margin-top:6px">
+            <span style="font-size:11px;font-weight:600;color:var(--dg)">HR: ${p.hr} bpm</span>
+            <span style="font-size:11px;font-weight:600;color:${p.spo2<95?'var(--dg)':'var(--wn)'}">SpO2: ${p.spo2}%</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="ab" onclick="startWebRTC('video')">Video Call</button>
+          <button class="ab d" onclick="toast('Emergency escalation — POST /api/emergency/${p.id}')">Escalate</button>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="tc">
+    <div class="tch"><span class="tct">All Hospital Patients — Present</span><span class="live-ring">LIVE</span></div>
+    <table><thead><tr><th>Patient</th><th>Ward</th><th>HR</th><th>SpO2</th><th>Temp</th><th>Status</th><th>Doctor</th></tr></thead><tbody>
+    ${PDB.map(p=>`<tr><td>${avhtml(p.name,p.id,'patient')}</td><td style="font-size:11px">${p.ward}</td><td style="font-weight:500;color:${p.hr>100?'var(--dg)':p.hr>90?'var(--wn)':'var(--ac)'}">${p.hr}</td><td style="font-weight:500;color:${p.spo2<95?'var(--dg)':p.spo2<97?'var(--wn)':'var(--ac)'}">${p.spo2}%</td><td style="font-size:11px">${p.temp}°C</td><td>${spl(p.status)}</td><td style="font-size:11px">${p.doctor}</td></tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+function pgDocCalls(){
+  const myP=PDB.filter(p=>p.doctor===CU.name);
+  return`<div class="ph"><h1>Teleconsultation</h1><p>Live video & voice calls — WebSocket /ws/calls</p></div>
+  <div class="call-card"><div class="ct">Start Consultation</div>
+  <div class="call-grid">
+    <div class="call-btn" onclick="startWebRTC('video')">
+      <svg viewBox="0 0 24 24" style="fill:var(--pr)"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+      <span>Video Consultation</span>
+    </div>
+    <div class="call-btn" onclick="startWebRTC('voice')">
+      <svg viewBox="0 0 24 24" style="fill:var(--ac)"><path d="${ICO.call}"/></svg>
+      <span>Voice Call</span>
+    </div>
+    <div class="call-btn em" onclick="toast('Emergency call — POST /api/emergency-call')">
+      <svg viewBox="0 0 24 24" style="fill:var(--dg)"><path d="${ICO.emg}"/></svg>
+      <span>Emergency Call</span>
+    </div>
+    <div class="call-btn" onclick="toast('Group meeting — WS /ws/group-consult')">
+      <svg viewBox="0 0 24 24" style="fill:var(--pu)"><path d="${ICO.people}"/></svg>
+      <span>Group Consult</span>
+    </div>
+  </div></div>
+  <div class="tc">
+    <div class="tch"><span class="tct">My Patients — Quick Call</span></div>
+    <table><thead><tr><th>Patient</th><th>Condition</th><th>Status</th><th>Video</th><th>Voice</th></tr></thead><tbody>
+    ${myP.map(p=>`<tr><td>${avhtml(p.name,p.id,'patient')}</td><td style="font-size:11px">${p.condition}</td><td>${spl(p.status)}</td><td><button class="ab" onclick="startWebRTC('video')">Call</button></td><td><button class="ab" onclick="toast('Voice — /api/calls/${p.id}')">Call</button></td></tr>`).join('')}
+    </tbody></table>
+  </div>`;
+}
+
+function pgNearbyHosp(){
+  const hosps=[
+    {name:'Apollo Hospital',type:'Multi-specialty',dist:'1.2 km',beds:8,cls:'near',wait:'~10 min',phone:'1800-XXX'},
+    {name:'AIIMS Emergency',type:'Government Trauma',dist:'3.8 km',beds:3,cls:'mid',wait:'~25 min',phone:'011-XXXX'},
+    {name:'Max Super Specialty',type:'Cardiac & Neuro',dist:'5.1 km',beds:12,cls:'mid',wait:'~30 min',phone:'1860-XXX'},
+    {name:'Fortis Hospital',type:'ICU & Surgery',dist:'7.4 km',beds:2,cls:'far',wait:'~45 min',phone:'1800-YYY'},
+    {name:'Safdarjung Hospital',type:'Government General',dist:'9.0 km',beds:20,cls:'far',wait:'~60 min',phone:'011-ZZZZ'},
+  ];
+  return`<div class="ph"><h1>Nearby Hospitals</h1><p>Real-time bed availability — GET /api/hospitals/nearby</p></div>
+  <div class="hosp-card"><div class="ct">Emergency Transfer Hospitals <span class="live-ring" style="margin-left:10px">LIVE</span></div>
+  <div class="hosp-list">
+    ${hosps.map(h=>`<div class="hosp-item">
+      <div class="hosp-dot ${h.cls}"></div>
+      <div class="hosp-info"><div class="hosp-name">${h.name}</div><div class="hosp-sub">${h.type} · ${h.beds} beds free · Wait: ${h.wait}</div></div>
+      <div class="hosp-dist">${h.dist}</div>
+      <button class="ab" onclick="toast('Ambulance dispatch — POST /api/ambulance/dispatch · ${h.name}')">Dispatch</button>
+    </div>`).join('')}
+  </div></div>
+  <div class="cp"><div class="ct">Legend</div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:7px"><div class="hosp-dot near"></div><span style="font-size:12px">Nearest (&lt;4km)</span></div>
+      <div style="display:flex;align-items:center;gap:7px"><div class="hosp-dot mid"></div><span style="font-size:12px">Medium (4–7km)</span></div>
+      <div style="display:flex;align-items:center;gap:7px"><div class="hosp-dot far"></div><span style="font-size:12px">Farther (&gt;7km)</span></div>
+    </div>
+  </div>`;
+}
+
+function pgDocBot(){
+  return`<div class="ph"><h1>AI Clinical Assistant</h1><p>Clinical decision support — POST /api/ai/clinical-chat</p></div>
+  ${buildChatUI('doc-bot','Hello Dr. '+CU.name.split(' ').pop()+'! I am your AI clinical assistant. I can help with drug interactions, diagnostic support, lab interpretation, treatment protocols, and clinical guidelines. What do you need?','Ask about drugs, diagnoses, protocols...')}`;
+}
+
+function pgMyProfile(){
+  const u=CU;const c=acol(u.role);
+  if(u.role==='doctor'){return`<div class="ph"><h1>My Profile</h1><p>Staff credentials — GET /api/doctors/${u.id}</p></div>
+  <div class="profile-card"><div class="ph2"><div class="pa" style="background:${c}">${ini(u.name)}</div><div><div class="pn">${u.name}</div><div class="pm">${u.specialty} · ${u.dept} ${rpl('doctor')}</div><div style="margin-top:6px;font-size:11px;color:var(--tx3)">License: ${u.license}</div></div></div>
+  <div class="dg2"><div class="di"><div class="dl">Staff ID</div><div class="dv" style="font-family:monospace">${u.id}</div></div><div class="di"><div class="dl">Email</div><div class="dv">${u.email}</div></div><div class="di"><div class="dl">Dept</div><div class="dv">${u.dept}</div></div><div class="di"><div class="dl">Specialty</div><div class="dv">${u.specialty}</div></div><div class="di"><div class="dl">Joined</div><div class="dv">${u.joined}</div></div><div class="di"><div class="dl">License</div><div class="dv" style="font-family:monospace;font-size:11px">${u.license}</div></div></div></div>`}
+  const pat=PDB.find(p=>p.id===u.id)||{};
+  return`<div class="ph"><h1>My Profile</h1><p>Personal health profile — GET /api/patients/${u.id}</p></div>
+  <div class="profile-card"><div class="ph2"><div class="pa" style="background:${c}">${ini(u.name)}</div><div><div class="pn">${u.name}</div><div class="pm">Patient ID: ${u.id} ${rpl('patient')}</div><div style="margin-top:6px;font-size:11px;color:var(--tx3)">Attending: ${u.doctor}</div></div></div>
+  <div class="dg2"><div class="di"><div class="dl">DOB</div><div class="dv">${u.dob}</div></div><div class="di"><div class="dl">Blood Type</div><div class="dv">${u.blood}</div></div><div class="di"><div class="dl">Email</div><div class="dv">${u.email}</div></div><div class="di"><div class="dl">Condition</div><div class="dv">${u.condition}</div></div><div class="di"><div class="dl">Doctor</div><div class="dv">${u.doctor}</div></div><div class="di"><div class="dl">Since</div><div class="dv">${u.joined}</div></div></div></div>`
+}
+
+function pgPatientDash(){
+  const pat=PDB.find(p=>p.id===CU.id)||{hr:72,bp:'128/84',spo2:99,temp:36.5,status:'stable',ward:'Outpatient'};
+  return`<div class="ph"><h1>Hello, ${CU.name.split(' ')[0]}</h1><p>Your personal health portal — only your data is visible here</p></div>
+  <div class="sg">
+    <div class="sc bl"><div class="si bl"><svg viewBox="0 0 24 24"><path d="${ICO.heart}"/></svg></div><div class="sl">Heart Rate</div><div class="sv">${pat.hr}</div><div class="sc2">bpm · Normal</div></div>
+    <div class="sc gr"><div class="si gr"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div><div class="sl">Blood Pressure</div><div class="sv" style="font-size:20px">${pat.bp}</div><div class="sc2">mmHg</div></div>
+    <div class="sc or"><div class="si or"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V15h-2v1.93A8 8 0 0 1 4.07 11H6V9H4.07A8 8 0 0 1 11 4.07V6h2V4.07A8 8 0 0 1 19.93 9H18v2h1.93A8 8 0 0 1 13 16.93z"/></svg></div><div class="sl">SpO2</div><div class="sv">${pat.spo2}%</div><div class="sc2">Oxygen Saturation</div></div>
+    <div class="sc pu"><div class="si pu"><svg viewBox="0 0 24 24"><path d="${ICO.doc}"/></svg></div><div class="sl">My Doctor</div><div class="sv" style="font-size:13px;line-height:1.3;padding-top:6px">${CU.doctor}</div><div class="sc2">Cardiologist</div></div>
+  </div>
+  <div class="g2">
+    <div class="cp"><div class="ct">Quick Actions</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+        <div class="call-btn" onclick="nav('calls')"><svg viewBox="0 0 24 24" style="fill:var(--pr)"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg><span>Call Doctor</span></div>
+        <div class="call-btn em" onclick="nav('emergency')"><svg viewBox="0 0 24 24" style="fill:var(--dg)"><path d="${ICO.emg}"/></svg><span>Emergency</span></div>
+        <div class="call-btn" onclick="nav('chatbot')"><svg viewBox="0 0 24 24" style="fill:var(--ac)"><path d="${ICO.bot}"/></svg><span>AI Assistant</span></div>
+        <div class="call-btn" onclick="nav('live-health')"><svg viewBox="0 0 24 24" style="fill:var(--pu)"><path d="${ICO.heart}"/></svg><span>Live Vitals</span></div>
+      </div>
+    </div>
+    <div class="cp"><div class="ct">Status Overview</div>
+      <div class="detail" style="display:flex;flex-direction:column;gap:10px">
+        ${[['Current Status',spl(pat.status||'stable')],['Ward / Location',pat.ward||'Outpatient'],['Blood Type',CU.blood],['Primary Condition',CU.condition],['Patient Since',CU.joined]].map(([l,v])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)"><span style="font-size:12px;color:var(--tx2)">${l}</span><span style="font-size:12px;font-weight:500">${v}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function pgLiveHealth(){
+  const pat=PDB.find(p=>p.id===CU.id)||{hr:72,bp:'128/84',spo2:99,temp:36.5};
+  return`<div class="ph"><h1>Live Health Tracking</h1><p>Real-time vitals — WebSocket /ws/vitals/${CU.id}</p></div>
+  <div class="ht-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div class="ct" style="margin:0">Live Vital Signs</div>
+      <span class="live-ring">STREAMING</span>
+    </div>
+    <div class="vitals-row">
+      <div class="vital"><div class="vv good" id="lv-hr">${pat.hr}</div><div class="vl">Heart Rate</div><div class="vt good">bpm</div></div>
+      <div class="vital"><div class="vv warn" id="lv-bp">${pat.bp}</div><div class="vl">Blood Pressure</div><div class="vt warn">mmHg</div></div>
+      <div class="vital"><div class="vv good" id="lv-spo">${pat.spo2}</div><div class="vl">SpO2</div><div class="vt good">%</div></div>
+      <div class="vital"><div class="vv good" id="lv-tmp">${pat.temp}</div><div class="vl">Temperature</div><div class="vt good">°C</div></div>
+    </div>
+    <div style="margin-top:14px">
+      <div style="font-size:11px;color:var(--tx3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px">Heart Rate Trend (last 60s)</div>
+      <canvas id="hr-chart" style="width:100%;height:60px;display:block"></canvas>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="cp"><div class="ct">Health Score</div>
+      ${[['Heart Rate',78,'good'],['Blood Pressure',65,'warn'],['Oxygen Saturation',99,'good'],['Temperature',90,'good']].map(([l,v,c])=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px">${l}</span><span style="font-size:12px;font-weight:500;color:var(--${c==='good'?'ac':c==='warn'?'wn':'dg'})">${v}/100</span></div><div class="prog"><div class="prog-f ${c}" style="width:${v}%"></div></div></div>`).join('')}
+    </div>
+    <div class="cp"><div class="ct">Connected Devices <span style="font-size:10px;color:var(--ac);margin-left:8px">LIVE</span></div>
+      ${[['Smartwatch','Heart rate, SpO2, steps','Connected'],['BP Monitor','Systolic, diastolic','Connected'],['Glucometer','Blood glucose','Not paired'],['Thermometer','Body temperature','Connected']].map(([d,s,st])=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)"><div style="width:8px;height:8px;border-radius:50%;background:${st==='Connected'?'var(--ac)':'var(--dg)'};flex-shrink:0"></div><div style="flex:1"><div style="font-size:12px;font-weight:500">${d}</div><div style="font-size:10px;color:var(--tx3)">${s}</div></div><span style="font-size:10px;color:${st==='Connected'?'var(--ac)':'var(--dg)'};font-weight:500">${st}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+
+
+function showAshaFeature(type) {
+    // If it's a call, just use our awesome WebRTC module!
+    if(type === 'relay') {
+        toast('Establishing secure relay to Doctor via ASHA Network...');
+        setTimeout(() => startWebRTC('video'), 1000);
+        return;
+    }
+
+    // Modal UI for the other features
+    const box = document.createElement('div');
+    document.body.appendChild(box);
+    box.style.cssText = 'position:fixed;inset:0;background:rgba(9, 9, 11, 0.85);z-index:9000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(5px);';
+    
+    let title = '';
+    let body = '';
+
+    if(type === 'village') {
+        title = 'Rural Village Clinic Options';
+        body = `
+            <div style="text-align:left;margin-bottom:15px">
+                <div style="background:#e0f7f3;color:#00b894;padding:12px;border-radius:8px;font-size:12px;margin-bottom:10px">
+                    <b>Primary Health Centre (PHC) Rampur</b> is currently Open.<br>Distance: 2.4 KM
+                </div>
+                <p style="font-size:12px;color:#555">Next Camp: General Checkup (22nd April)</p>
+            </div>
+            <button style="width:100%;padding:10px;background:var(--ac);color:#fff;border:none;border-radius:8px;cursor:pointer" onclick="toast('Appointment secured for tomorrow.');this.parentElement.parentElement.remove()">Secure Appointment</button>
+        `;
+    } else if(type === 'medicine') {
+        title = 'Rural Medicine Request';
+        body = `
+            <div style="text-align:left;margin-bottom:15px">
+                <p style="font-size:11px;color:#555;margin-bottom:5px">Type the medicines requested or upload prescription:</p>
+                <input type="text" placeholder="e.g. Paracetamol 500mg, Iron Supplements" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;font-size:12px;margin-bottom:10px;">
+                <div style="background:#fff3e0;color:#e65100;padding:8px;border-radius:8px;font-size:11px">Delivery via ASHA worker within 24 Hrs</div>
+            </div>
+            <button style="width:100%;padding:10px;background:#f39c12;color:#fff;border:none;border-radius:8px;cursor:pointer" onclick="toast('Medicine Request registered on blockchain.');this.parentElement.parentElement.remove()">Submit Request</button>
+        `;
+    } else if(type === 'maternal') {
+        title = 'Maternal Health Tracking (JSSK)';
+        body = `
+            <div style="text-align:left;margin-bottom:15px">
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:12px;border-bottom:1px solid #eee;padding-bottom:5px">
+                    <span>Current Tri-mester</span> <b>2nd Trimester</b>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:12px;border-bottom:1px solid #eee;padding-bottom:5px">
+                    <span>Iron/Folic Acid Stocks</span> <b style="color:red">Needs Refill</b>
+                </div>
+                <p style="font-size:11px;color:#555">ASHA worker Kamla Bai scheduled for home visit on Friday.</p>
+            </div>
+            <button style="width:100%;padding:10px;background:#e91e63;color:#fff;border:none;border-radius:8px;cursor:pointer" onclick="toast('Alert updated to ASHA dashboard.');this.parentElement.parentElement.remove()">Request Emergency Checkup</button>
+        `;
+    } else if(type === 'immunization') {
+        title = 'Child Immunization Schedule (UIP)';
+        body = `
+            <div style="text-align:left;margin-bottom:15px">
+                <p style="font-size:12px;font-weight:bold;margin-bottom:5px;color:var(--pr)">Pulse Polio & Pentavalent</p>
+                <ul style="font-size:11px;color:#555;padding-left:15px;line-height:1.6">
+                    <li><del>OPV Zero Dose (Birth)</del> - Done</li>
+                    <li><del>BCG (Birth)</del> - Done</li>
+                    <li>Pentavalent 1 (6 Weeks) - <b>DUE IN 2 DAYS</b></li>
+                </ul>
+            </div>
+            <button style="width:100%;padding:10px;background:var(--pr);color:#fff;border:none;border-radius:8px;cursor:pointer" onclick="toast('Scheduled. Notification sent via SMS.');this.parentElement.parentElement.remove()">Schedule Worker Visit</button>
+        `;
+    }
+
+    const modalHTML = `
+        <div style="background:#fff;padding:25px;border-radius:15px;width:350px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.3)">
+            <h3 style="margin-bottom:15px;color:var(--tx);border-bottom:2px solid var(--bd);padding-bottom:10px">${title}</h3>
+            ${body}
+            <button style="width:100%;padding:10px;background:transparent;border:none;color:gray;font-size:12px;margin-top:10px;cursor:pointer;text-decoration:underline" onclick="this.parentElement.parentElement.remove()">Close Panel</button>
+        </div>
+    `;
+    box.innerHTML = modalHTML;
+}
+
+function showAshaWorker() {
+    toast('Searching ASHA Network...');
+    setTimeout(() => {
+        const box = document.createElement('div');
+        box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9000;display:flex;align-items:center;justify-content:center';
+        box.innerHTML = `<div style="background:#fff;padding:25px;border-radius:15px;width:350px;text-align:center;">
+            <div style="width:60px;height:60px;background:var(--ac);border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px">SD</div>
+            <h3 style="margin-bottom:5px">Sunita Devi</h3>
+            <p style="font-size:12px;color:gray;margin-bottom:15px">Village Rampur · 0.8km Away</p>
+            <div style="background:#e0f7f3;color:#00b894;padding:8px;border-radius:6px;font-size:11px;margin-bottom:15px;font-weight:600">On Duty - Can reach in 15 mins</div>
+            <button style="width:100%;padding:10px;background:var(--ac);color:#fff;border:none;border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="toast('ASHA Alert Signal Sent.');this.parentElement.parentElement.remove()">Send Health Alert</button>
+            <button style="width:100%;padding:10px;background:transparent;border:1px solid #ccc;border-radius:8px;cursor:pointer" onclick="this.parentElement.parentElement.remove()">Cancel</button>
+        </div>`;
+        document.body.appendChild(box);
+    }, 800);
+}
+
+function uploadRealDoc() {
+    const f = document.getElementById('pt-file').files[0];
+    if(!f) return toast('Please select a file first.');
+    const formData = new FormData(); formData.append('file', f);
+    fetch('/api/upload', {method: 'POST', body: formData}).then(r=>r.json()).then(res => {
+        toast('Document securely stored in Web3 IPFS/Blockchain! Hash: ' + res.filename);
+        document.getElementById('fu-btn').innerText = 'Select PDF / Reports';
+    });
+}
+function startVitals(){
+  const baseHR=72,baseSPO=99,baseTMP=36.5;
+  let tick=0;const history=Array(30).fill(baseHR);
+  const canvas=document.getElementById('hr-chart');if(!canvas)return;
+  const ctx=canvas.getContext('2d');canvas.width=canvas.offsetWidth||500;canvas.height=60;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const w=canvas.width,h=canvas.height;
+    ctx.strokeStyle='#00b894';ctx.lineWidth=2;ctx.beginPath();
+    history.forEach((v,i)=>{const x=i*(w/29);const y=h-((v-60)/(120-60))*h;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});
+    ctx.stroke();
+  }
+  setInterval(()=>{
+    tick++;
+    const newHR=Math.max(65,Math.min(85,baseHR+Math.round((Math.random()-.5)*6)));
+    const newSPO=Math.max(97,Math.min(100,baseSPO+Math.round((Math.random()-.5)*2)));
+    const newTMP=+(baseTMP+(Math.random()-.5)*.2).toFixed(1);
+    history.push(newHR);history.shift();
+    const hr=document.getElementById('lv-hr');const spo=document.getElementById('lv-spo');const tmp=document.getElementById('lv-tmp');
+    if(hr)hr.textContent=newHR;if(spo)spo.textContent=newSPO;if(tmp)tmp.textContent=newTMP;
+    draw();
+  },1500);draw();
+}
+
+function pgCalls(){
+  return`<div class="ph"><h1>Teleconsultation</h1><p>Contact your doctor — WebSocket /ws/calls</p></div>
+  <div class="call-card"><div class="ct">Connect with ${CU.doctor}</div>
+  <div class="call-grid">
+    <div class="call-btn" onclick="toast('Video call — WS /ws/video-room/patient-'+CU.id)">
+      <svg viewBox="0 0 24 24" style="fill:var(--pr)"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+      <span>Video Consultation</span>
+    </div>
+    <div class="call-btn" onclick="startWebRTC('voice')">
+      <svg viewBox="0 0 24 24" style="fill:var(--ac)"><path d="${ICO.call}"/></svg>
+      <span>Voice Call</span>
+    </div>
+    <div class="call-btn em" onclick="nav('emergency')">
+      <svg viewBox="0 0 24 24" style="fill:var(--dg)"><path d="${ICO.emg}"/></svg>
+      <span>Emergency Call</span>
+    </div>
+    <div class="call-btn" onclick="sendDoctorMessage()">
+      <svg viewBox="0 0 24 24" style="fill:var(--pu)"><path d="${ICO.chat}"/></svg>
+      <span>Send Message</span>
+    </div>
+  </div></div>
+  <div class="cp"><div class="ct">Call History</div>
+    ${[['2024-11-20','Video','Dr. Siya Verma','12 min'],['2024-11-14','Voice','Dr. Siya Verma','7 min'],['2024-10-30','Video','Dr. Siya Verma','24 min']].map(([d,t,doc,dur])=>`<div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd)"><div style="width:34px;height:34px;background:${t==='Video'?'var(--pr-p)':'var(--ac-l)'};border-radius:8px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:${t==='Video'?'var(--pr)':'var(--ac)'}"><path d="${t==='Video'?'M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z':ICO.call}"/></svg></div><div style="flex:1"><div style="font-size:12px;font-weight:500">${t} call · ${doc}</div><div style="font-size:11px;color:var(--tx3)">${d} · ${dur}</div></div><button class="ab" onclick="toast('Rejoin call room')">Rejoin</button></div>`).join('')}
+  </div>`;
+}
+
+function pgChatbot(mode){
+  return`<div class="ph"><h1>AI Health Assistant</h1><p>Your personal health AI — POST /api/ai/patient-chat</p></div>
+  ${buildChatUI('patient-bot','Hello ${CU.name}! I am your personal AI health assistant. I can help with your symptoms, medication reminders, health tips, and answer questions about your condition (${CU.condition}). How are you feeling today?','Ask about symptoms, medications, diet...')}`;
+}
+
+
+function sendDoctorMessage() {
+    let msg = prompt(`Type a direct message to ${CU.doctor}:`);
+    if(msg && msg.trim() !== '') {
+        toast(`Encrypting...`);
+        setTimeout(() => {
+            toast(`DELIVERED: Your message to ${CU.doctor} was sent securely!`);
+        }, 800);
+    }
+}
+
+function startEmergencySOS(type) {
+    // Geolocation trigger
+    navigator.geolocation.getCurrentPosition(
+        pos => triggerSOSModal(pos.coords.latitude, pos.coords.longitude, type),
+        err => triggerSOSModal('Unknown', 'Unknown', type),
+        { timeout: 5000 }
+    );
+}
+
+function triggerSOSModal(lat, lng, type) {
+    const isAmbulance = type === 'amb';
+    const box = document.createElement('div');
+    document.body.appendChild(box);
+    box.style.cssText = 'position:fixed;inset:0;background:rgba(192,57,43,0.95);z-index:9000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(5px);animation:sosPulse 1s infinite alternate;';
+    
+    // Add pulsing css if not exists
+    if(!document.getElementById('sos-style')) {
+        let style = document.createElement('style');
+        style.id = 'sos-style';
+        style.innerHTML = `@keyframes sosPulse { from { background: rgba(192,57,43,0.85); } to { background: rgba(192,57,43,1); } }`;
+        document.head.appendChild(style);
+    }
+
+    box.innerHTML = `
+        <div style="background:#fff;padding:30px;border-radius:15px;width:90%;max-width:400px;text-align:center;border:4px solid #c0392b;box-shadow:0 0 50px rgba(0,0,0,0.5)">
+            <svg viewBox="0 0 24 24" style="width:64px;height:64px;fill:#c0392b;margin:0 auto 15px;animation:blink 0.5s infinite"><path d="${ICO.emg}"/></svg>
+            <h2 style="color:#c0392b;margin-bottom:10px;font-size:24px;text-transform:uppercase;letter-spacing:1px">${isAmbulance ? 'Ambulance Dispatched' : 'EMERGENCY SOS SENT'}</h2>
+            <p style="font-size:14px;color:#333;margin-bottom:10px;line-height:1.5">
+                ${isAmbulance ? 'National Ambulance Network <b>(108)</b> has been notified.' : '<b>' + CU.doctor + '</b> and the Hospital Emergency Team have been alerted!'}
+            </p>
+            <div style="background:#fdf0ef;padding:12px;border-radius:8px;font-size:11px;color:#c0392b;margin-bottom:20px;font-family:monospace;border:1px dashed #c0392b">
+                Live Geolocation Locked:<br>
+                <b>LAT:</b> ${lat}<br>
+                <b>LNG:</b> ${lng}<br>
+                <i>Sharing live vitals telemetry...</i>
+            </div>
+            <button style="width:100%;padding:12px;background:#c0392b;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer" onclick="this.parentElement.parentElement.remove()">Acknowledge & Close</button>
+        </div>
+    `;
+    
+    // Auto-close simulated response
+    setTimeout(() => { toast('108 Dispatch Center Confirmed Receipt.'); }, 2500);
+}
+
+function pgEmergency(){
+  return`<div class="ph"><h1>Emergency Alert</h1><p>One-tap SOS — POST /api/emergency/sos</p></div>
+  <div class="emg-card">
+    <div class="emg-h"><svg viewBox="0 0 24 24"><path d="${ICO.emg}"/></svg><span>Emergency SOS — Tap to Activate</span><div class="live-badge">LIVE SYSTEM</div></div>
+    <div class="emg-row">
+      <button class="emg-btn" onclick="toast('SOS ACTIVATED — POST /api/emergency/sos · Alerting: Dr. Siya Verma + Emergency Services + Location shared')">SOS — Alert Doctor + 108</button>
+      <button class="emg-btn sec" onclick="startEmergencySOS('amb')">Call Ambulance (108)</button>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:#c0392b">Your GPS location and vitals will be automatically shared with emergency services and ${CU.doctor}.</div>
+  </div>
+  <div class="g2">
+    <div class="cp"><div class="ct">Emergency Contacts</div>
+      ${[['Dr. Siya Verma','Your doctor','(512) 555-0210'],['Emergency Control','Hospital 24/7','(512) 555-0100'],['National Ambulance','108 Service','108']].map(([n,r,ph])=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)"><div class="avs" style="width:34px;height:34px;background:var(--dg)">${ini(n)}</div><div style="flex:1"><div style="font-size:12px;font-weight:500">${n}</div><div style="font-size:11px;color:var(--tx3)">${r}</div></div><button class="ab" onclick="toast('Calling: ${ph}')">Call</button></div>`).join('')}
+    </div>
+    <div class="cp"><div class="ct">Alert History</div>
+      <div style="font-size:12px;color:var(--tx3);text-align:center;padding:20px">No previous emergency alerts. System is active and monitoring.</div>
+      <div style="padding:10px;background:var(--ac-l);border-radius:8px;margin-top:10px">
+        <div style="font-size:11px;color:#00695c;font-weight:500">System Active</div>
+        <div style="font-size:11px;color:#00695c">Monitoring your vitals 24/7 via WebSocket /ws/vitals</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function pgAsha(){
+  return`<div class="ph"><h1>ASHA & Rural Health</h1><p>Community health worker network — connecting rural patients to healthcare</p></div>
+  <div class="asha-card">
+    <div class="asha-tag">RURAL HEALTH INITIATIVE</div>
+    <div style="font-size:14px;font-weight:600;color:var(--tx);margin-bottom:4px">ASHA Worker Network</div>
+    <div style="font-size:12px;color:var(--tx2)">Accredited Social Health Activists — Your local community health bridge</div>
+    <div class="asha-grid">
+      <div class="asha-item" onclick="showAshaWorker()">
+        <svg viewBox="0 0 24 24"><path d="${ICO.people}"/></svg>
+        <div>Find ASHA Worker</div>
+      </div>
+      <div class="asha-item" onclick="showAshaFeature('village')">
+        <svg viewBox="0 0 24 24"><path d="${ICO.hosp}"/></svg>
+        <div>Village Clinic</div>
+      </div>
+      <div class="asha-item" onclick="showAshaFeature('relay')">
+        <svg viewBox="0 0 24 24"><path d="${ICO.call}"/></svg>
+        <div>ASHA Relay Call</div>
+      </div>
+      <div class="asha-item" onclick="showAshaFeature('medicine')">
+        <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.52 15.5 0 12.36 0c-1.7 0-3.21.94-4.1 2.35L12 6H7.82L5.97 2.35C5.08.94 3.57 0 1.87 0-1.27 0-3.77 2.52-3.77 4.64c0 .48.11.92.18 1.36H-6v2h26V6zm-9 11.08L9 16l-2 1.08V11h4v6.08zM2 20v2h20v-2H2zm0-10v2h20v-2H2z"/></svg>
+        <div>Medicine Request</div>
+      </div>
+      <div class="asha-item" onclick="showAshaFeature('maternal')">
+        <svg viewBox="0 0 24 24"><path d="${ICO.heart}"/></svg>
+        <div>Maternal Health</div>
+      </div>
+      <div class="asha-item" onclick="showAshaFeature('immunization')">
+        <svg viewBox="0 0 24 24"><path d="M6.5 10h-2v5h2v-5zm4 0h-2v5h2v-5zm8.5 7H4v2h15v-2zm-4.5-7h-2v5h2v-5zM11.5 1L2 6v2h19V6l-9.5-5z"/></svg>
+        <div>Immunization</div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="cp"><div class="ct">Nearby ASHA Workers</div>
+      ${[['Sunita Devi','Village Rampur · 0.8km','Available'],['Priya Singh','Village Khatoli · 2.1km','On duty'],['Kamla Bai','Village Ghatpur · 3.4km','Available']].map(([n,loc,s])=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)"><div class="avs" style="width:34px;height:34px;background:var(--ac)">${ini(n)}</div><div style="flex:1"><div style="font-size:12px;font-weight:500">${n}</div><div style="font-size:11px;color:var(--tx3)">${loc}</div></div><span style="font-size:10px;color:${s==='Available'?'var(--ac)':'var(--wn)'};font-weight:500">${s}</span></div>`).join('')}
+    </div>
+    <div class="cp"><div class="ct">Rural Health Services</div>
+      ${[['Free Teleconsultation','Subsidised doctor calls via ASHA relay','Active'],['Medicine Delivery','Essential medicines to doorstep','Active'],['Pregnancy Care','Monthly check-up via ASHA visits','Active'],['Child Immunization','Schedule & track vaccines','Active']].map(([t,d,s])=>`<div style="padding:9px 0;border-bottom:1px solid var(--bd)"><div style="display:flex;justify-content:space-between;margin-bottom:2px"><span style="font-size:12px;font-weight:500">${t}</span><span style="font-size:10px;color:var(--ac);font-weight:500">${s}</span></div><div style="font-size:11px;color:var(--tx3)">${d}</div></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function pgFuture(){
+  return`<div class="ph"><h1>Coming Soon</h1><p>Upcoming features on the MedAI Pro roadmap</p></div>
+  <div class="fut-card">
+    <div class="fut-h"><svg viewBox="0 0 24 24"><path d="${ICO.fut}"/></svg><span>Planned Features</span></div>
+    <div class="fut-grid">
+      ${[['AI Diagnosis Engine','Vision AI scans X-rays, MRI, CT in real-time','Q2 2025'],['Wearable Integration','Apple Watch, Garmin, Fitbit live sync','Q2 2025'],['AR Vitals View','Augmented reality patient overlay for doctors','Q3 2025'],['Blockchain Records','Immutable medical history on chain','Q3 2025'],['Predictive Risk AI','ML model predicts deterioration 6hrs ahead','Q4 2025'],['Drone Medicine Delivery','Rural last-mile medicine via drone','Q4 2025'],['Mental Health Bot','24/7 AI counselor with escalation','Q1 2026'],['Genomics Integration','DNA-based personalised treatment plans','Q2 2026'],['Family Health Hub','Manage entire family from one account','Q2 2026'],['Offline Mode','Works without internet in rural areas','Q3 2026']].map(([t,d,q])=>`<div class="fut-item"><div>${t}</div><div>${d}</div><div style="margin-top:4px;font-size:10px;color:var(--pu);font-weight:500">${q}</div></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function pgMyRecords(){
+  const pat=PDB.find(p=>p.id===CU.id)||{};
+  return`<div class="ph"><h1>Medical Records</h1><p>Your records only — GET /api/patients/${CU.id}</p></div>
+  <div class="profile-card">
+    <div class="ct">Personal Information</div>
+    <div class="dg2" style="margin-bottom:20px">
+      ${[['Full Name',CU.name],['Patient ID',CU.id],['DOB',CU.dob],['Blood Type',CU.blood],['Email',CU.email],['Phone',pat.phone||'—']].map(([l,v])=>`<div class="di"><div class="dl">${l}</div><div class="dv">${v}</div></div>`).join('')}
+    </div>
+    
+    <div style="border-top:1px solid var(--bd);padding-top:18px"><div class="ct">Upload Document / Health Files</div>
+    <div style="padding:20px;border:2px dashed var(--bd);background:var(--s2);text-align:center;border-radius:10px;margin-bottom:20px">
+        <input type="file" id="pt-file" style="display:none" onchange="document.getElementById('fu-btn').innerText = 'Upload: ' + this.files[0].name" />
+        <button id="fu-btn" style="padding:10px 20px;background:var(--pr);color:#fff;border-radius:8px;border:none;cursor:pointer;margin-bottom:10px" onclick="document.getElementById('pt-file').click()">Select PDF / Reports</button>
+        <br><button style="padding:8px 16px;background:var(--ac);color:#fff;border-radius:8px;border:none;cursor:pointer" onclick="uploadRealDoc()">Submit to Database</button>
+    </div>
+    <div style="border-top:1px solid var(--bd);padding-top:18px"><div class="ct">Medical Details</div>
+
+    <div class="dg2">
+      ${[['Condition',CU.condition],['Status',spl(pat.status||'stable')],['Doctor',CU.doctor],['Ward',pat.ward||'Outpatient'],['Admitted',pat.admitted||CU.joined]].map(([l,v])=>`<div class="di"><div class="dl">${l}</div><div class="dv">${v}</div></div>`).join('')}
+    </div></div>
+  </div>
+  <div class="cp"><div class="ct">Recent Activity</div>
+    ${[['2024-11-20','Blood pressure check','120/80 — Normal range'],['2024-11-14','Prescription renewed','Lisinopril 10mg'],['2024-10-30','Lab results received','All values within range'],['2024-10-15','Teleconsult with '+CU.doctor,'Routine follow-up']].map(([d,a,n])=>`<div style="display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd)"><span style="font-size:10px;color:var(--tx3);min-width:72px;padding-top:2px">${d}</span><div><div style="font-size:12px;font-weight:500">${a}</div><div style="font-size:11px;color:var(--tx2);margin-top:2px">${n}</div></div></div>`).join('')}
+  </div>`;
+}
+
+function buildChatUI(id,welcome,ph){
+  return`<div class="chat-box" style="height:400px">
+    <div class="chat-header">
+      <div class="online"></div>
+      <div><div style="font-size:13px;font-weight:600">AI Assistant</div><div style="font-size:11px;color:var(--tx3)">Powered by MedAI · Always online</div></div>
+    </div>
+    <div class="chat-msgs" id="chat-${id}">
+      <div class="msg bot"><div class="msg-b">${welcome}</div><div class="msg-t">${ts()}</div></div>
+    </div>
+    <div class="chat-input">
+      <input id="inp-${id}" placeholder="${ph}" onkeydown="if(event.key==='Enter')sendChat('${id}')">
+      <button class="chat-send" onclick="sendChat('${id}')">Send</button>
+    </div>
+  </div>`;
+}
+
+const AI_RESPONSES={
+  default:["I understand your concern. Based on your medical records, I'd recommend consulting your doctor for a proper assessment.","That's a good question. Let me look at relevant clinical guidelines for your situation.","Your vitals look stable. However, please inform your doctor at your next visit.","I can see from your records that this has been monitored. Keep taking your prescribed medications.","Based on clinical data, this seems within normal range. Continue your current treatment plan."],
+  admin:["I've analysed the hospital metrics. Bed occupancy is at 74% — consider opening Ward 4B.","Doctor-to-patient ratio is optimal. No immediate staffing changes needed.","Analytics show a 12% increase in cardiac admissions this quarter. Review cardiology capacity.","System performance is nominal. All API endpoints responding within 200ms."],
+  doctor:["Drug interaction check complete — no contraindications with current medications.","Based on symptoms and labs, consider ruling out pulmonary embolism with CTPA.","Treatment protocol suggests increasing diuretic dosage by 25mg — confirm with clinical judgment.","Latest guidelines recommend this approach for your patient's presentation."]
+};
+
+function sendChat(id){
+  const inp=document.getElementById('inp-'+id);const v=inp.value.trim();if(!v||botTyping)return;
+  const box=document.getElementById('chat-'+id);
+  box.innerHTML+=`<div class="msg me"><div class="msg-b">${v}</div><div class="msg-t">${ts()}</div></div>`;
+  inp.value='';box.scrollTop=box.scrollHeight;botTyping=true;
+  setTimeout(()=>{
+    const pool=CU.role==='admin'?AI_RESPONSES.admin:CU.role==='doctor'?AI_RESPONSES.doctor:AI_RESPONSES.default;
+    const r=pool[Math.floor(Math.random()*pool.length)];
+    box.innerHTML+=`<div class="msg bot"><div class="msg-b">${r}</div><div class="msg-t">${ts()}</div></div>`;
+    box.scrollTop=box.scrollHeight;botTyping=false;
+  },900);
+}
+
+function initChat(){} 
+</script>

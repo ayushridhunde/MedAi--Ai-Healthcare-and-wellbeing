@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedAI Pro | Patient Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="sidebar">
+        <h2>MedAI Pro</h2>
+        <p>Logged in as: <strong>{{ user_name }}</strong> (Patient)</p>
+        <a href="#" class="nav-link active">My Health Portal</a>
+        <a href="#" class="nav-link">Tele-Consultation</a>
+        <a href="/logout" class="nav-link" style="margin-top: auto;">System Logout</a>
+    </nav>
+    <main class="main-content">
+        <header>
+            <div>
+                <h1 style="margin-bottom: 8px;">👤 Patient Portal</h1>
+                <p style="color: var(--text-muted);">Welcome, {{ user_name }}. Here is your health summary.</p>
+            </div>
+        </header>
+
+        <div class="card" style="margin-bottom: 24px; border-left: 4px solid var(--accent);">
+            <h4 style="color: #6ee7b7;">Next Appointment</h4>
+            <h2 style="color: var(--text-primary);">Dr. Siya (Cardiology)</h2>
+            <p style="color: var(--text-muted);">Tomorrow at 10:00 AM</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <h4>Recent BMI</h4>
+                <h1>24.5</h1>
+                <p style="color: #6ee7b7; font-size: 13px;">Healthy Range</p>
+            </div>
+            <div class="card">
+                <h4>Last Blood Pressure</h4>
+                <h1>120/80</h1>
+                <p style="color: var(--text-muted); font-size: 13px;">Tested on 2026-04-10</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
